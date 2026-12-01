@@ -140,13 +140,13 @@ function countWords(markdown: string): number {
 
 function unescapeHtmlEntities(input: string): string {
     return input
+        .replace(/&#x([0-9a-fA-F]+);/g, (_m, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
+        .replace(/&#([0-9]+);/g, (_m, dec: string) => String.fromCodePoint(Number.parseInt(dec, 10)))
         .replace(/&lt;/g, "<")
         .replace(/&gt;/g, ">")
-        .replace(/&amp;/g, "&")
         .replace(/&quot;/g, '"')
-        .replace(/&#39;/g, "'")
-        .replace(/&#x3C;/gi, "<")
-        .replace(/&#x3E;/gi, ">");
+        .replace(/&apos;/g, "'")
+        .replace(/&amp;/g, "&");
 }
 
 async function highlightCodeBlocks(html: string): Promise<string> {

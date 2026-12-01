@@ -1,7 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getAllBlogPosts, getAllPortfolioItems, getAllTilEntries, getNowPage } from "../src/lib/content";
+import {
+    getAllBlogPosts,
+    getAllPortfolioItems,
+    getAllTilEntries,
+    getBlogPostBySlug,
+    getNowPage,
+} from "../src/lib/content";
 
 describe("sandybridge.io content integrity", () => {
     it("loads all 10 published blog posts including The Plane We're Rebuilding and respects draft flag", () => {
@@ -46,5 +52,16 @@ describe("sandybridge.io content integrity", () => {
         const now = await getNowPage();
         expect(now.title).toBe("Now");
         expect(now.rendered.html).toContain("M.F. Miller Supply Co.");
+    });
+
+    it("does not double-escape ampersands inside Shiki code blocks", async () => {
+        const post = await getBlogPostBySlug("building_tileforge");
+        expect(post).not.toBeNull();
+        const codeBlocks = post?.rendered.html.match(/<pre[\s\S]*?<\/pre>/g) ?? [];
+        expect(codeBlocks.length).toBeGreaterThan(0);
+        for (const block of codeBlocks) {
+            expect(block).not.toContain("&#x26;#");
+            expect(block).not.toContain("&amp;#");
+        }
     });
 });

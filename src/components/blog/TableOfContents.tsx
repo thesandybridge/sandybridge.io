@@ -9,32 +9,50 @@ export function TableOfContents({ headings }: { headings: TocHeading[] }) {
     useEffect(() => {
         if (headings.length === 0) return;
 
-        const elements = headings
-            .map((h) => document.getElementById(h.id))
-            .filter((el): el is HTMLElement => el !== null);
+        let rafId = 0;
 
-        if (elements.length === 0) return;
+        const updateActive = () => {
+            const elements = headings
+                .map((h) => ({ id: h.id, el: document.getElementById(h.id) }))
+                .filter((item): item is { id: string; el: HTMLElement } => item.el !== null);
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-                if (visible[0]?.target.id) {
-                    setActiveId(visible[0].target.id);
+            if (elements.length === 0) return;
+
+            // If scrolled near the very bottom, highlight the final section
+            const nearBottom =
+                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+            if (nearBottom) {
+                setActiveId(elements[elements.length - 1]!.id);
+                return;
+            }
+
+            const threshold = 128;
+            let current = elements[0]!.id;
+            for (const item of elements) {
+                if (item.el.getBoundingClientRect().top <= threshold) {
+                    current = item.id;
+                } else {
+                    break;
                 }
-            },
-            {
-                rootMargin: "-88px 0px -65% 0px",
-                threshold: [0, 1],
-            },
-        );
+            }
+            setActiveId(current);
+        };
 
-        for (const el of elements) {
-            observer.observe(el);
-        }
+        const onScroll = () => {
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(updateActive);
+        };
 
-        return () => observer.disconnect();
+        updateActive();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        window.addEventListener("hashchange", updateActive);
+        return () => {
+            cancelAnimationFrame(rafId);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onScroll);
+            window.removeEventListener("hashchange", updateActive);
+        };
     }, [headings]);
 
     return (

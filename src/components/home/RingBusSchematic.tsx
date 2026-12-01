@@ -13,7 +13,7 @@ interface BusNode {
     accent: "amber" | "pine";
 }
 
-const NODES: BusNode[] = [
+const TOP_NODES: BusNode[] = [
     {
         id: "writing",
         code: "C0 · ESSAYS",
@@ -30,6 +30,9 @@ const NODES: BusNode[] = [
         href: "/portfolio",
         accent: "amber",
     },
+];
+
+const BOTTOM_NODES: BusNode[] = [
     {
         id: "studio",
         code: "C2 · STUDIO",
@@ -49,6 +52,63 @@ const NODES: BusNode[] = [
     },
 ];
 
+const ALL_NODES = [...TOP_NODES, ...BOTTOM_NODES];
+
+function CoreTile({
+    node,
+    isActive,
+    onActivate,
+}: {
+    node: BusNode;
+    isActive: boolean;
+    onActivate: (id: string) => void;
+}) {
+    const isPine = node.accent === "pine";
+    const cardClasses = `group flex flex-col justify-between rounded-[var(--radius-sm)] border p-3 transition-all duration-150 ${
+        isActive
+            ? isPine
+                ? "border-pine bg-surface shadow-[var(--shadow-subtle)]"
+                : "border-accent-border bg-surface shadow-[var(--shadow-subtle)]"
+            : "border-border bg-surface/95 hover:border-border-strong"
+    }`;
+
+    const inner = (
+        <>
+            <div className="flex items-center justify-between gap-1 font-mono text-[0.62rem] uppercase tracking-[0.1em]">
+                <span className={isPine ? "text-pine" : "text-accent"}>{node.code}</span>
+                <span className="text-ink-muted">{node.external ? "↗" : "→"}</span>
+            </div>
+            <div className="mt-1.5 font-editorial text-sm font-semibold text-ink">{node.label}</div>
+        </>
+    );
+
+    if (node.external) {
+        return (
+            <a
+                href={node.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseEnter={() => onActivate(node.id)}
+                onFocus={() => onActivate(node.id)}
+                className={cardClasses}
+            >
+                {inner}
+            </a>
+        );
+    }
+
+    return (
+        <Link
+            href={node.href}
+            onMouseEnter={() => onActivate(node.id)}
+            onFocus={() => onActivate(node.id)}
+            className={cardClasses}
+        >
+            {inner}
+        </Link>
+    );
+}
+
 export function RingBusSchematic({
     postCount,
     projectCount,
@@ -59,7 +119,7 @@ export function RingBusSchematic({
     tilCount: number;
 }) {
     const [activeId, setActiveId] = useState<string>("writing");
-    const activeNode = NODES.find((n) => n.id === activeId) ?? NODES[0]!;
+    const activeNode = ALL_NODES.find((n) => n.id === activeId) ?? ALL_NODES[0]!;
 
     return (
         <figure
@@ -75,144 +135,109 @@ export function RingBusSchematic({
                 <span className="text-ink-muted">32NM · 2011→2026</span>
             </div>
 
-            {/* Pure-SVG ring-bus diagram + interactive core tiles */}
-            <div className="relative my-4">
-                <svg
-                    viewBox="0 0 360 196"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full"
-                >
-                    {/* Subtle die blueprint grid */}
-                    <defs>
-                        <pattern id="die-grid" width="18" height="18" patternUnits="userSpaceOnUse">
-                            <path
-                                d="M 18 0 L 0 0 0 18"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeOpacity="0.06"
-                                strokeWidth="0.75"
-                            />
-                        </pattern>
-                    </defs>
-                    <rect width="360" height="196" fill="url(#die-grid)" className="text-ink" />
+            {/* Clean non-overlapping 3-tier silicon topology: Top Cores -> Ring Bus -> Bottom Cores */}
+            <div className="my-4 space-y-0">
+                <div className="grid grid-cols-2 gap-3">
+                    {TOP_NODES.map((node) => (
+                        <CoreTile
+                            key={node.id}
+                            node={node}
+                            isActive={node.id === activeId}
+                            onActivate={setActiveId}
+                        />
+                    ))}
+                </div>
 
-                    {/* Outer bidirectional ring bus loop */}
-                    <rect
-                        x="72"
-                        y="36"
-                        width="216"
-                        height="124"
-                        rx="20"
-                        stroke="var(--accent)"
-                        strokeOpacity="0.34"
-                        strokeWidth="1.5"
-                    />
-                    <rect
-                        x="80"
-                        y="44"
-                        width="200"
-                        height="108"
-                        rx="14"
-                        stroke="var(--pine)"
-                        strokeOpacity="0.28"
-                        strokeWidth="1"
-                        strokeDasharray="4 4"
-                    />
-
-                    {/* Central System Agent / L3 Shared Bus */}
-                    <rect
-                        x="146"
-                        y="81"
-                        width="68"
-                        height="34"
-                        rx="5"
-                        fill="var(--surface)"
-                        stroke="var(--border-strong)"
-                        strokeWidth="1"
-                    />
-                    <text
-                        x="180"
-                        y="96"
-                        textAnchor="middle"
-                        fill="var(--accent)"
-                        fontSize="7.5"
-                        fontFamily="var(--font-mono)"
-                        letterSpacing="1.2"
+                {/* Dedicated Ring-Bus Interconnect Layer (zero overlap) */}
+                <div className="relative flex items-center justify-center py-1">
+                    <svg
+                        viewBox="0 0 360 44"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                        className="h-11 w-full"
                     >
-                        RING BUS
-                    </text>
-                    <text
-                        x="180"
-                        y="107"
-                        textAnchor="middle"
-                        fill="var(--ink-muted)"
-                        fontSize="6.5"
-                        fontFamily="var(--font-mono)"
-                    >
-                        {postCount}P · {projectCount}W · {tilCount}T
-                    </text>
+                        {/* Vertical bus taps from top & bottom cores */}
+                        <line
+                            x1="88"
+                            y1="0"
+                            x2="88"
+                            y2="44"
+                            stroke="var(--border-strong)"
+                            strokeWidth="1.2"
+                        />
+                        <line
+                            x1="272"
+                            y1="0"
+                            x2="272"
+                            y2="44"
+                            stroke="var(--border-strong)"
+                            strokeWidth="1.2"
+                        />
 
-                    {/* Bus taps to the 4 corner cores */}
-                    <circle cx="96" cy="54" r="3" fill="var(--accent)" />
-                    <circle cx="264" cy="54" r="3" fill="var(--accent)" />
-                    <circle cx="96" cy="142" r="3" fill="var(--pine)" />
-                    <circle cx="264" cy="142" r="3" fill="var(--accent)" />
-                </svg>
+                        {/* Bidirectional Ring Bus track */}
+                        <rect
+                            x="32"
+                            y="13"
+                            width="296"
+                            height="18"
+                            rx="9"
+                            stroke="var(--accent)"
+                            strokeOpacity="0.45"
+                            strokeWidth="1.3"
+                            fill="var(--bg)"
+                        />
+                        <line
+                            x1="44"
+                            y1="22"
+                            x2="316"
+                            y2="22"
+                            stroke="var(--pine)"
+                            strokeOpacity="0.38"
+                            strokeWidth="1"
+                            strokeDasharray="4 4"
+                        />
 
-                <div className="relative grid grid-cols-2 gap-3 py-2">
-                    {NODES.map((node) => {
-                        const isActive = node.id === activeId;
-                        const isPine = node.accent === "pine";
-                        const cardClasses = `group flex flex-col justify-between rounded-[var(--radius-sm)] border p-3 transition-all duration-150 ${
-                            isActive
-                                ? isPine
-                                    ? "border-pine bg-surface shadow-[var(--shadow-subtle)]"
-                                    : "border-accent-border bg-surface shadow-[var(--shadow-subtle)]"
-                                : "border-border bg-surface/90 hover:border-border-strong"
-                        }`;
+                        {/* Bus tap solder nodes */}
+                        <circle cx="88" cy="13" r="2.75" fill="var(--accent)" />
+                        <circle cx="272" cy="13" r="2.75" fill="var(--accent)" />
+                        <circle cx="88" cy="31" r="2.75" fill="var(--pine)" />
+                        <circle cx="272" cy="31" r="2.75" fill="var(--accent)" />
 
-                        const inner = (
-                            <>
-                                <div className="flex items-center justify-between gap-1 font-mono text-[0.62rem] uppercase tracking-[0.1em]">
-                                    <span className={isPine ? "text-pine" : "text-accent"}>{node.code}</span>
-                                    <span className="text-ink-muted">{node.external ? "↗" : "→"}</span>
-                                </div>
-                                <div className="mt-2 font-editorial text-sm font-semibold text-ink">
-                                    {node.label}
-                                </div>
-                            </>
-                        );
+                        {/* Central Ring Bus die label */}
+                        <rect
+                            x="114"
+                            y="9"
+                            width="132"
+                            height="26"
+                            rx="5"
+                            fill="var(--surface)"
+                            stroke="var(--accent-border)"
+                            strokeWidth="1"
+                        />
+                        <text
+                            x="180"
+                            y="25.5"
+                            textAnchor="middle"
+                            fill="var(--ink)"
+                            fontSize="8.5"
+                            fontFamily="var(--font-mono)"
+                            letterSpacing="1"
+                        >
+                            RING BUS · {postCount}P · {projectCount}W · {tilCount}T
+                        </text>
+                    </svg>
+                </div>
 
-                        if (node.external) {
-                            return (
-                                <a
-                                    key={node.id}
-                                    href={node.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onMouseEnter={() => setActiveId(node.id)}
-                                    onFocus={() => setActiveId(node.id)}
-                                    className={cardClasses}
-                                >
-                                    {inner}
-                                </a>
-                            );
-                        }
-
-                        return (
-                            <Link
-                                key={node.id}
-                                href={node.href}
-                                onMouseEnter={() => setActiveId(node.id)}
-                                onFocus={() => setActiveId(node.id)}
-                                className={cardClasses}
-                            >
-                                {inner}
-                            </Link>
-                        );
-                    })}
+                <div className="grid grid-cols-2 gap-3">
+                    {BOTTOM_NODES.map((node) => (
+                        <CoreTile
+                            key={node.id}
+                            node={node}
+                            isActive={node.id === activeId}
+                            onActivate={setActiveId}
+                        />
+                    ))}
                 </div>
             </div>
 
