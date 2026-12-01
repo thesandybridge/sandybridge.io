@@ -1,6 +1,5 @@
 "use client";
 
-import * as Dialog from "@radix-ui/react-dialog";
 import {
     ArrowRight,
     ArrowUpRight,
@@ -18,7 +17,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSwipeToDismiss, useSwipeUpToOpen } from "@/hooks/useSwipeToDismiss";
 import { SITE } from "@/lib/site";
 import { type FontScalePreference, type ThemePreference, usePreferences } from "./PreferencesProvider";
@@ -68,15 +67,33 @@ export function MobileBottomNav() {
     const swipe = useSwipeToDismiss({
         onDismiss: closeSheet,
         enabled: sheetOpen,
-        enableDetents: true,
-        initialDetent: "medium",
-        mediumPeekRatio: 0.14,
-        mobileOnly: false,
     });
     const dockSwipe = useSwipeUpToOpen({
         onOpen: openSheet,
         enabled: !sheetOpen,
     });
+
+    // Lock background scroll and support Escape key while the mobile sheet is open.
+    useEffect(() => {
+        if (!sheetOpen) {
+            return;
+        }
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                swipe.dismissAnimated();
+            }
+        };
+        window.addEventListener("keydown", onKeyDown);
+
+        return () => {
+            document.body.style.overflow = prevOverflow;
+            window.removeEventListener("keydown", onKeyDown);
+        };
+    }, [sheetOpen, swipe]);
 
     const isMoreActive = MORE_LINKS.some(
         (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
@@ -126,7 +143,7 @@ export function MobileBottomNav() {
 
                     <button
                         type="button"
-                        onClick={openSheet}
+                        onClick={() => (sheetOpen ? swipe.dismissAnimated() : openSheet())}
                         aria-expanded={sheetOpen}
                         aria-haspopup="dialog"
                         data-testid="mobile-more-nav-btn"
@@ -147,36 +164,28 @@ export function MobileBottomNav() {
                 </div>
             </nav>
 
-            <Dialog.Root
-                open={sheetOpen}
-                onOpenChange={(next) => {
-                    if (next) {
-                        setSheetOpen(true);
-                    } else {
-                        swipe.dismissAnimated();
-                    }
-                }}
-            >
-                <Dialog.Portal>
-                    <Dialog.Overlay
+            {sheetOpen && (
+                <div
+                    className="fixed inset-0 z-[70] md:hidden"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`${SITE.name} navigation menu`}
+                >
+                    <div
                         ref={swipe.overlayRef}
-                        className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[5px] md:hidden"
+                        data-testid="mobile-more-backdrop"
+                        className="sb-backdrop-in fixed inset-0 bg-black/55"
+                        onClick={swipe.dismissAnimated}
+                        aria-hidden="true"
                     />
-                    <Dialog.Content
+                    <div
                         ref={swipe.sheetRef}
                         data-testid="mobile-more-sheet"
-                        onOpenAutoFocus={(event) => {
-                            if (
-                                typeof window !== "undefined" &&
-                                window.matchMedia("(pointer: coarse)").matches
-                            ) {
-                                event.preventDefault();
-                            }
-                        }}
-                        className="glass-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-[24px] border-t border-[var(--glass-border)] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-ink md:hidden"
+                        className="sb-sheet-in glass-sheet fixed inset-x-0 bottom-0 z-10 flex max-h-[88dvh] flex-col rounded-t-[24px] pb-[max(1rem,env(safe-area-inset-bottom,0px))] text-ink"
                     >
                         <div
                             ref={swipe.handleRef}
+                            data-testid="mobile-more-handle"
                             style={{ touchAction: "none" }}
                             className="shrink-0 cursor-grab select-none active:cursor-grabbing"
                         >
@@ -186,18 +195,16 @@ export function MobileBottomNav() {
 
                             <div className="flex items-center justify-between border-b border-border px-5 pb-3 pt-1">
                                 <div>
-                                    <Dialog.Title className="font-mono text-base font-medium text-ink">
+                                    <div className="font-mono text-base font-medium text-ink">
                                         {SITE.name}
-                                    </Dialog.Title>
-                                    <Dialog.Description className="text-xs text-ink-muted">
-                                        Swipe up to expand · Swipe down to close
-                                    </Dialog.Description>
+                                    </div>
+                                    <div className="text-xs text-ink-muted">Swipe down to close</div>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={swipe.dismissAnimated}
                                     aria-label="Close navigation menu"
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] text-ink-muted hover:bg-surface-subtle hover:text-ink cursor-pointer"
+                                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-subtle/80 text-ink-muted transition active:scale-95 hover:text-ink cursor-pointer"
                                 >
                                     <X className="h-5 w-5" aria-hidden="true" />
                                 </button>
@@ -206,7 +213,8 @@ export function MobileBottomNav() {
 
                         <div
                             ref={swipe.bodyRef}
-                            className="min-h-0 flex-1 overscroll-contain overflow-y-auto px-5 pb-14 pt-4 space-y-5"
+                            data-testid="mobile-more-body"
+                            className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-4"
                         >
                             <button
                                 type="button"
@@ -214,7 +222,7 @@ export function MobileBottomNav() {
                                     setSheetOpen(false);
                                     setCommandPaletteOpen(true);
                                 }}
-                                className="flex min-h-[50px] w-full items-center justify-between rounded-xl border border-border-strong bg-bg/70 px-4 text-sm font-medium text-ink transition-colors hover:border-accent-border cursor-pointer"
+                                className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-border-strong bg-bg/70 px-4 text-sm font-medium text-ink transition active:scale-[0.99] hover:border-accent-border cursor-pointer"
                             >
                                 <span className="inline-flex items-center gap-3">
                                     <Search className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -352,9 +360,9 @@ export function MobileBottomNav() {
                                 </div>
                             </div>
                         </div>
-                    </Dialog.Content>
-                </Dialog.Portal>
-            </Dialog.Root>
+                    </div>
+                </div>
+            )}
         </>
     );
 }
