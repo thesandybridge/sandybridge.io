@@ -99,8 +99,10 @@ function msgColor(msg: InflightState): string {
     }
 }
 
+// Load WASM ES module from /public without Function()/eval so strict CSP ('wasm-unsafe-eval') passes.
 function loadExternalModule(url: string): Promise<Record<string, unknown>> {
-    return (Function("u", "return import(u)") as (u: string) => Promise<Record<string, unknown>>)(url);
+    const resolvedUrl = new URL(url, window.location.origin).href;
+    return import(/* webpackIgnore: true */ resolvedUrl) as Promise<Record<string, unknown>>;
 }
 
 const SPEEDS = [0.05, 0.1, 0.25, 1, 5] as const;

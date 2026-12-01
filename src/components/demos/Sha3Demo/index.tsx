@@ -21,9 +21,10 @@ type Sha3WasmClass = new () => Sha3WasmStateInstance;
 // Step colors matching the Bevy demo
 const STEP_COLORS = ["#fb4934", "#b8bb26", "#83a598", "#d3869b", "#d79921"];
 
-// Load WASM module from /public, escaping bundler static analysis.
+// Load WASM ES module from /public without Function()/eval so strict CSP ('wasm-unsafe-eval') passes.
 function loadExternalModule(url: string): Promise<Record<string, unknown>> {
-    return (Function("u", "return import(u)") as (u: string) => Promise<Record<string, unknown>>)(url);
+    const resolvedUrl = new URL(url, window.location.origin).href;
+    return import(/* webpackIgnore: true */ resolvedUrl) as Promise<Record<string, unknown>>;
 }
 
 function lanePop(bytes: Uint8Array, x: number, z: number): number {
