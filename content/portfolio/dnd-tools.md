@@ -6,6 +6,7 @@ tags: ["typescript", "nextjs", "react", "prisma", "tailwind"]
 github: "https://github.com/thesandybridge/dnd-tools"
 url: "https://dungeonsyndrome.sandybridge.io"
 category: "web"
+archived: true
 ---
 
 # DnD Tools

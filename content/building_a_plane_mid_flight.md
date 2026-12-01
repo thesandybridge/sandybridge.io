@@ -1,3 +1,11 @@
+---
+title: "The Plane We're Rebuilding"
+date: 2026-05-20
+description: "AI changed how fast we write code. It didn't change how anything downstream of code works."
+tags: ["engineering", "ai", "opinion"]
+draft: true
+---
+
 # The Plane We're Rebuilding
 
 AI changed how I write code. It didn't change how anything downstream of code works. That's the whole problem.

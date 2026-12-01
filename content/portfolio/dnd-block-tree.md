@@ -8,6 +8,7 @@ github: "https://github.com/thesandybridge/dnd-block-tree"
 npm: "https://www.npmjs.com/package/@dnd-block-tree/react"
 url: "https://blocktree.sandybridge.io"
 category: "library"
+archived: true
 ---
 
 # @dnd-block-tree
