@@ -1,0 +1,114 @@
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Core sandybridge.io palette — Deep Basalt, Warm Parchment Ink, Silicon Amber & Studio Pine */
+    --bg: #0a0908;
+    --surface: #11100e;
+    --surface-subtle: #181613;
+    --ink: #eee9de;
+    --ink-secondary: #a7a296;
+    --ink-muted: #787368;
+
+    /* Signature personal accent — Silicon Amber (Gruvbox heritage, WCAG AA tuned) */
+    --accent: #e0a239;
+    --accent-fill: #3e2b0d;
+    --accent-border: rgba(224, 162, 57, 0.42);
+    --accent-ink: #0a0908;
+    --accent-soft: rgba(224, 162, 57, 0.14);
+
+    /* Ecosystem handshake — M.F. Miller Supply Co. Field Pine */
+    --pine: #74a988;
+    --pine-border: rgba(116, 169, 136, 0.36);
+    --pine-soft: rgba(27, 67, 48, 0.28);
+
+    /* Authentic Supply Co. product dots */
+    --product-homeberry: #d86e8f;
+    --product-dispersion: #74a988;
+    --product-sentinel: #e0a239;
+
+    /* Architectural hairlines & surfaces */
+    --border: rgba(238, 233, 222, 0.09);
+    --border-strong: rgba(238, 233, 222, 0.17);
+    --focus-ring: #e0a239;
+
+    --glass-bg: rgba(17, 16, 14, 0.9);
+    --glass-bg-strong: rgba(10, 9, 8, 0.94);
+    --glass-border: rgba(238, 233, 222, 0.1);
+    --glass-highlight: rgba(238, 233, 222, 0.055);
+    --ambient-glow: rgba(224, 162, 57, 0.12);
+    --ambient-pine: rgba(27, 67, 48, 0.16);
+    --grid-line: rgba(238, 233, 222, 0.036);
+    --hero-grad-end: #b2ac9f;
+
+    --shadow-glass: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 36px rgba(0, 0, 0, 0.48);
+    --shadow-panel: 0 8px 24px rgba(0, 0, 0, 0.6), 0 32px 68px rgba(0, 0, 0, 0.72);
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.38);
+
+    /* Semantic status + demo compatibility tokens */
+    --primary-bg: var(--surface);
+    --secondary-bg: var(--surface-subtle);
+    --primary-fg: var(--ink-secondary);
+    --secondary-fg: var(--ink-muted);
+    --text-bright: var(--ink);
+    --dot: var(--accent);
+    --success: #74a988;
+    --warning: #e0a239;
+    --error: #d87066;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    /* Archival Field Paper light theme */
+    --bg: #f3efe7;
+    --surface: #fbf8f1;
+    --surface-subtle: #eae4d7;
+    --ink: #171512;
+    --ink-secondary: #48443d;
+    --ink-muted: #6c675d;
+
+    /* Signature personal accent — Burnished Ochre */
+    --accent: #9a620b;
+    --accent-fill: #855408;
+    --accent-border: rgba(154, 98, 11, 0.42);
+    --accent-ink: #fbf8f1;
+    --accent-soft: rgba(154, 98, 11, 0.1);
+
+    /* Ecosystem handshake — Deep Heritage Pine */
+    --pine: #1d4d35;
+    --pine-border: rgba(29, 77, 53, 0.35);
+    --pine-soft: rgba(29, 77, 53, 0.09);
+
+    --product-homeberry: #b81d4c;
+    --product-dispersion: #1d4d35;
+    --product-sentinel: #9a620b;
+
+    --border: rgba(23, 21, 18, 0.1);
+    --border-strong: rgba(23, 21, 18, 0.18);
+    --focus-ring: #9a620b;
+
+    --glass-bg: rgba(251, 248, 241, 0.92);
+    --glass-bg-strong: rgba(251, 248, 241, 0.96);
+    --glass-border: rgba(23, 21, 18, 0.11);
+    --glass-highlight: rgba(255, 255, 255, 0.92);
+    --ambient-glow: rgba(154, 98, 11, 0.07);
+    --ambient-pine: rgba(29, 77, 53, 0.055);
+    --grid-line: rgba(23, 21, 18, 0.045);
+    --hero-grad-end: #48443d;
+
+    --shadow-glass: 0 1px 2px rgba(23, 21, 18, 0.04), 0 8px 26px rgba(23, 21, 18, 0.055);
+    --shadow-panel: 0 4px 12px rgba(23, 21, 18, 0.08), 0 24px 56px rgba(23, 21, 18, 0.12);
+    --shadow-subtle: 0 1px 2px rgba(23, 21, 18, 0.04);
+
+    /* Semantic status + demo compatibility tokens */
+    --primary-bg: var(--surface);
+    --secondary-bg: var(--surface-subtle);
+    --primary-fg: var(--ink-secondary);
+    --secondary-fg: var(--ink-muted);
+    --text-bright: var(--ink);
+    --dot: var(--accent);
+    --success: #1d4d35;
+    --warning: #9a620b;
+    --error: #a33e38;
+}

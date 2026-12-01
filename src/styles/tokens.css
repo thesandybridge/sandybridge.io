@@ -1,0 +1,37 @@
+:root {
+    --font-sans: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Layout & reading measure */
+    --site-max-width: 72rem;
+    --reading-measure: 66ch;
+    --header-height: 4rem;
+
+    /* Machined radii matching M.F. Miller Supply Co. */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+
+    /* Motion timings & curves */
+    --duration-fast: 140ms;
+    --duration-normal: 220ms;
+    --duration-slow: 340ms;
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Visitor reading preferences */
+    --font-scale: 1;
+}
+
+[data-reading-width="wide"] {
+    --reading-measure: 78ch;
+}
+
+[data-font-scale="comfortable"] {
+    --font-scale: 1.06;
+}
+
+[data-font-scale="large"] {
+    --font-scale: 1.125;
+}

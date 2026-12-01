@@ -1,0 +1,7 @@
+/api/feed /feed.xml 301
+/api/sitemap /sitemap.xml 301
+/uses/theme /uses 301
+/uses/nvim /uses 301
+/stats /colophon 301
+/stats/views /colophon 301
+/changelog /colophon 301
