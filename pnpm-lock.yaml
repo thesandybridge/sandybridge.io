@@ -251,6 +251,9 @@ importers:
       oxlint:
         specifier: ^1.96.0
         version: 1.96.0
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@22.20.7)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -2405,8 +2408,7 @@ snapshots:
 
   '@fontsource-variable/geist@5.3.0': {}
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.6':
     optionalDependencies:
@@ -3957,8 +3959,7 @@ snapshots:
       extend-shallow: 2.0.1
       kind-of: 6.0.3
 
-  semver@7.8.6:
-    optional: true
+  semver@7.8.6: {}
 
   sharp@0.35.6(@types/node@22.20.7):
     dependencies:
@@ -3992,7 +3993,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 22.20.7
-    optional: true
 
   shiki@3.23.0:
     dependencies:

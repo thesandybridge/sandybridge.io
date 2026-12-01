@@ -1,81 +1,145 @@
 import { ArrowRight, ArrowUpRight, Sparkles, Terminal } from "lucide-react";
 import Link from "next/link";
+import { RingBusSchematic } from "@/components/home/RingBusSchematic";
 import { SandyBridgeOrigin } from "@/components/home/SandyBridgeOrigin";
 import { formatDisplayDate, getAllBlogPosts, getAllPortfolioItems, getAllTilEntries } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
 export default function HomePage() {
-    const recentPosts = getAllBlogPosts().slice(0, 5);
+    const allPosts = getAllBlogPosts();
+    const recentPosts = allPosts.slice(0, 5);
     const allPortfolio = getAllPortfolioItems();
     const selectedWork = allPortfolio.filter((item) => item.featured || item.hasDemo).slice(0, 4);
-    const recentTils = getAllTilEntries().slice(0, 3);
+    const allTils = getAllTilEntries();
+    const recentTils = allTils.slice(0, 3);
 
     return (
         <div className="relative">
             {/* Subtle architectural grid backdrop behind hero */}
             <div
                 aria-hidden="true"
-                className="hero-grid-bg pointer-events-none absolute inset-x-0 top-0 h-[440px]"
+                className="hero-grid-bg pointer-events-none absolute inset-x-0 top-0 h-[480px]"
             />
 
-            <div className="relative mx-auto max-w-[var(--site-max-width)] px-4 py-12 sm:px-6 sm:py-16 space-y-20">
-                {/* Hero */}
-                <section className="max-w-3xl space-y-6">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[0.72rem] uppercase tracking-[0.12em]">
-                        <span className="inline-flex items-center gap-2 text-accent">
-                            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />@
-                            {SITE.handle}
-                        </span>
-                        <span className="text-ink-muted">·</span>
-                        <span className="text-ink-muted">{SITE.location}</span>
-                    </div>
-
-                    <div className="space-y-4">
-                        <h1 className="font-editorial hero-display-gradient text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl">
-                            Matt Miller
-                        </h1>
-                        <p className="max-w-2xl text-lg leading-relaxed text-ink-secondary sm:text-[1.15rem]">
-                            Software engineer, systems builder, and founder of{" "}
-                            <a
-                                href={SITE.studio.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-medium text-pine underline decoration-pine-border underline-offset-4 transition-colors hover:decoration-pine"
+            <div className="relative mx-auto max-w-[var(--site-max-width)] px-4 py-10 sm:px-6 sm:py-16 space-y-20">
+                {/* Architectural Hero + Sandy Bridge Ring-Bus Schematic */}
+                <section className="space-y-10">
+                    <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+                        <div className="space-y-6 lg:col-span-7">
+                            <div
+                                style={{ ["--stagger-delay" as string]: "0ms" }}
+                                className="glass-panel sb-stagger inline-flex max-w-full items-center gap-2.5 rounded-full px-3.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.13em] text-ink-secondary"
                             >
-                                {SITE.studio.name}
-                            </a>{" "}
-                            I build local-first native Apple apps, Rust infrastructure, and web software.{" "}
-                            <span className="text-ink">sandybridge.io</span> is my personal alter-ego,
-                            engineering notebook, and open project archive.
-                        </p>
+                                <span
+                                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                                    aria-hidden="true"
+                                />
+                                <span className="text-accent">@{SITE.handle}</span>
+                                <span className="text-ink-muted">·</span>
+                                <span className="truncate">{SITE.location}</span>
+                            </div>
+
+                            <div className="space-y-4">
+                                <h1
+                                    style={{ ["--stagger-delay" as string]: "45ms" }}
+                                    className="font-editorial hero-display-gradient sb-stagger text-[clamp(2.65rem,7vw,4.35rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
+                                >
+                                    Matt Miller
+                                </h1>
+                                <p
+                                    style={{ ["--stagger-delay" as string]: "90ms" }}
+                                    className="sb-stagger max-w-2xl text-[1.05rem] leading-relaxed text-ink-secondary sm:text-[1.14rem]"
+                                >
+                                    Software engineer, systems builder, and founder of{" "}
+                                    <a
+                                        href={SITE.studio.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-medium text-pine underline decoration-pine-border underline-offset-4 transition-colors hover:decoration-pine"
+                                    >
+                                        {SITE.studio.name}
+                                    </a>{" "}
+                                    I build local-first native Apple apps, Rust infrastructure, and web
+                                    software. <span className="text-ink">sandybridge.io</span> is my personal
+                                    alter-ego, engineering notebook, and open project archive.
+                                </p>
+                            </div>
+
+                            <div
+                                style={{ ["--stagger-delay" as string]: "135ms" }}
+                                className="sb-stagger flex flex-wrap items-center gap-3 pt-1"
+                            >
+                                <Link
+                                    href="/blog"
+                                    className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-accent-border bg-accent-fill px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
+                                >
+                                    <span>Read writing</span>
+                                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </Link>
+                                <Link
+                                    href="/portfolio"
+                                    className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface px-4 py-2 font-mono text-xs text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
+                                >
+                                    <span>Browse archive ({allPortfolio.length})</span>
+                                </Link>
+                                <a
+                                    href={SITE.studio.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-pine-border bg-pine-soft px-4 py-2 font-mono text-xs text-pine transition-colors hover:border-pine hover:text-ink"
+                                >
+                                    <span>M.F. Miller Supply Co.</span>
+                                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                            </div>
+
+                            <div style={{ ["--stagger-delay" as string]: "175ms" }} className="sb-stagger">
+                                <SandyBridgeOrigin />
+                            </div>
+                        </div>
+
+                        <div
+                            style={{ ["--stagger-delay" as string]: "140ms" }}
+                            className="sb-stagger lg:col-span-5 lg:pt-2"
+                        >
+                            <RingBusSchematic
+                                postCount={allPosts.length}
+                                projectCount={allPortfolio.length}
+                                tilCount={allTils.length}
+                            />
+                        </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-1">
-                        <Link
-                            href="/blog"
-                            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-accent-border bg-accent-fill px-4 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink"
-                        >
-                            <span>Read writing</span>
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
-                        <Link
-                            href="/portfolio"
-                            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-border bg-surface px-4 py-2 font-mono text-xs text-ink-secondary transition-colors hover:border-border-strong hover:text-ink"
-                        >
-                            <span>Browse archive ({allPortfolio.length})</span>
-                        </Link>
-                        <a
-                            href={SITE.studio.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-pine-border bg-pine-soft px-4 py-2 font-mono text-xs text-pine transition-colors hover:border-pine hover:text-ink"
-                        >
-                            <span>M.F. Miller Supply Co.</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                    </div>
-
-                    <SandyBridgeOrigin />
+                    {/* 4-cell architectural identity spec strip */}
+                    <dl
+                        style={{ ["--stagger-delay" as string]: "210ms" }}
+                        className="glass-panel sb-stagger grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] bg-border lg:grid-cols-4"
+                    >
+                        <div className="bg-surface/95 px-4 py-3.5">
+                            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
+                                Alter-Ego
+                            </dt>
+                            <dd className="mt-1 font-mono text-xs text-accent">@{SITE.handle} · Est. 2011</dd>
+                        </div>
+                        <div className="bg-surface/95 px-4 py-3.5">
+                            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
+                                Studio
+                            </dt>
+                            <dd className="mt-1 font-mono text-xs text-pine">M.F. Miller Supply Co.</dd>
+                        </div>
+                        <div className="bg-surface/95 px-4 py-3.5">
+                            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
+                                Core Stack
+                            </dt>
+                            <dd className="mt-1 font-mono text-xs text-ink">Swift 6 · Rust · WASM · TS</dd>
+                        </div>
+                        <div className="bg-surface/95 px-4 py-3.5">
+                            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
+                                Posture
+                            </dt>
+                            <dd className="mt-1 font-mono text-xs text-ink">Zero Trackers · Agent Ready</dd>
+                        </div>
+                    </dl>
                 </section>
 
                 {/* 01 / Ecosystem — M.F. Miller Supply Co. */}
@@ -163,7 +227,7 @@ export default function HomePage() {
                             href="/blog"
                             className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline underline-offset-4"
                         >
-                            <span>All writing</span>
+                            <span>All {allPosts.length} posts</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
                     </div>
@@ -283,7 +347,7 @@ export default function HomePage() {
                                 </h3>
                                 <p className="text-sm leading-relaxed text-ink-secondary">
                                     Shipping Homeberry, Dispersion, and Sentinel under M.F. Miller Supply Co.,
-                                    unifying my web properties on Cloudflare Pages, and building durable
+                                    running the whole web ecosystem on Cloudflare Pages, and building durable
                                     local-first systems across Swift 6 and Rust.
                                 </p>
                             </div>
@@ -321,7 +385,7 @@ export default function HomePage() {
                                 href="/til"
                                 className="mt-5 inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline underline-offset-4"
                             >
-                                All TIL logs →
+                                All {allTils.length} TIL logs →
                             </Link>
                         </div>
 

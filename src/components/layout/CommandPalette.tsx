@@ -40,6 +40,7 @@ export function CommandPalette() {
     const {
         commandPaletteOpen,
         setCommandPaletteOpen,
+        setShortcutsOpen,
         effectiveTheme,
         toggleTheme,
         blueprint,
@@ -319,6 +320,21 @@ export function CommandPalette() {
                                         </span>
                                     </span>
                                     <span className="font-mono text-[0.7rem] text-ink-muted">email</span>
+                                </Command.Item>
+
+                                <Command.Item
+                                    value="keyboard shortcuts help ?"
+                                    onSelect={() => {
+                                        setCommandPaletteOpen(false);
+                                        setShortcutsOpen(true);
+                                    }}
+                                    className="flex cursor-pointer items-center justify-between rounded-[var(--radius-sm)] px-2.5 py-2 text-sm text-ink-secondary aria-selected:bg-accent-soft aria-selected:text-ink"
+                                >
+                                    <span className="flex items-center gap-2.5">
+                                        <Terminal className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                                        <span>Keyboard Shortcuts</span>
+                                    </span>
+                                    <Kbd size="xs">?</Kbd>
                                 </Command.Item>
 
                                 <Command.Item

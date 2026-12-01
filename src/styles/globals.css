@@ -355,6 +355,29 @@ html[data-blueprint="on"] button {
     border: 1px solid var(--border);
 }
 
+/* Subtle staggered entrance animations (respecting reduced motion) */
+@keyframes sbFadeUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.sb-stagger {
+    animation: sbFadeUp 360ms var(--ease-standard) both;
+    animation-delay: var(--stagger-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sb-stagger {
+        animation: none;
+    }
+}
+
 @media print {
     header,
     footer,

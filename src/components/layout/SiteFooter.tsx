@@ -23,10 +23,11 @@ export function SiteFooter() {
         setFontScale,
         setReadingWidth,
         toggleBlueprint,
+        setShortcutsOpen,
     } = usePreferences();
 
     return (
-        <footer className="relative z-10 mt-16 border-t border-border md:mt-24">
+        <footer className="relative z-10 mt-16 border-t border-border pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:mt-24 md:pb-0">
             <div className="mx-auto max-w-[var(--site-max-width)] px-4 py-10 sm:px-6 sm:py-12">
                 <div className="grid gap-10 md:grid-cols-12">
                     <div className="space-y-3 md:col-span-5">
@@ -221,14 +222,23 @@ export function SiteFooter() {
                                     ))}
                                 </div>
 
-                                <button
-                                    type="button"
-                                    onClick={toggleBlueprint}
-                                    aria-pressed={blueprint}
-                                    className="block pt-1 font-mono text-ink-muted transition-colors hover:text-accent cursor-pointer"
-                                >
-                                    {blueprint ? "Blueprint: On" : "Blueprint Grid"}
-                                </button>
+                                <div className="flex flex-wrap items-center gap-3 pt-1">
+                                    <button
+                                        type="button"
+                                        onClick={() => setShortcutsOpen(true)}
+                                        className="font-mono text-ink-muted transition-colors hover:text-accent cursor-pointer"
+                                    >
+                                        Shortcuts (?)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={toggleBlueprint}
+                                        aria-pressed={blueprint}
+                                        className="font-mono text-ink-muted transition-colors hover:text-accent cursor-pointer"
+                                    >
+                                        {blueprint ? "Blueprint: On" : "Blueprint Grid"}
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>

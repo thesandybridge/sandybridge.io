@@ -3,7 +3,10 @@ import "@fontsource-variable/geist-mono";
 import "../styles/globals.css";
 import type { Metadata } from "next";
 import { CommandPalette } from "@/components/layout/CommandPalette";
+import { KeyboardNavigation } from "@/components/layout/KeyboardNavigation";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { PreferencesProvider } from "@/components/layout/PreferencesProvider";
+import { ShortcutsModal } from "@/components/layout/ShortcutsModal";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SITE, SITE_URL } from "@/lib/site";
@@ -39,12 +42,21 @@ export const metadata: Metadata = {
         siteName: SITE.name,
         title: `${SITE.name} — ${SITE.author}`,
         description: SITE.description,
+        images: [
+            {
+                url: `${SITE_URL}/og/home.png`,
+                width: 1200,
+                height: 630,
+                alt: `${SITE.name} — ${SITE.author}`,
+            },
+        ],
     },
     twitter: {
         card: "summary_large_image",
         creator: "@sandybridge__",
         title: `${SITE.name} — ${SITE.author}`,
         description: SITE.description,
+        images: [`${SITE_URL}/og/home.png`],
     },
 };
 
@@ -66,7 +78,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         {children}
                     </main>
                     <SiteFooter />
+                    <MobileBottomNav />
                     <CommandPalette />
+                    <ShortcutsModal />
+                    <KeyboardNavigation />
                 </PreferencesProvider>
             </body>
         </html>

@@ -3,6 +3,7 @@ import path from "node:path";
 import { getAllBlogPosts, getAllPortfolioItems, getAllTilEntries, getNowPage } from "../src/lib/content";
 import { SITE, SITE_URL } from "../src/lib/site";
 import { generateAgentArtifacts } from "./agent-artifacts";
+import { generateOgCards } from "./og";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
@@ -162,8 +163,11 @@ ${urls
         now.updatedAt,
     );
 
+    // 6. Build-time PNG Open Graph social cards (/og/*.png)
+    const ogCount = await generateOgCards(posts, portfolio, PUBLIC_DIR);
+
     console.log(
-        `Built static artifacts: ${posts.length} essays, ${portfolio.length} projects, ${tils.length} TILs, ${agentSummary.markdownPages} Markdown twins, ${agentSummary.wellKnownFiles} .well-known files, RSS/Atom, sitemap, llms.txt & llms-full.txt.`,
+        `Built static artifacts: ${posts.length} essays, ${portfolio.length} projects, ${tils.length} TILs, ${agentSummary.markdownPages} Markdown twins, ${ogCount} OG PNG cards, ${agentSummary.wellKnownFiles} .well-known files, RSS/Atom, sitemap, llms.txt & llms-full.txt.`,
     );
 }
 

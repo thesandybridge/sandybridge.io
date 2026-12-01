@@ -19,6 +19,7 @@ interface PreferencesContextValue {
     readingWidth: ReadingWidthPreference;
     blueprint: boolean;
     commandPaletteOpen: boolean;
+    shortcutsOpen: boolean;
     hydrated: boolean;
     setTheme: (next: ThemePreference) => void;
     toggleTheme: () => void;
@@ -26,6 +27,7 @@ interface PreferencesContextValue {
     setReadingWidth: (next: ReadingWidthPreference) => void;
     toggleBlueprint: () => void;
     setCommandPaletteOpen: (open: boolean) => void;
+    setShortcutsOpen: (open: boolean) => void;
 }
 
 const STORAGE_KEY = "sandybridge-prefs-v1";
@@ -125,6 +127,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
     );
     const [blueprint, setBlueprint] = useState(false);
     const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+    const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
     const effectiveTheme = hydrated ? resolveTheme(prefs.theme) : "dark";
 
@@ -186,6 +189,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
                 readingWidth: prefs.readingWidth,
                 blueprint,
                 commandPaletteOpen,
+                shortcutsOpen,
                 hydrated,
                 setTheme,
                 toggleTheme,
@@ -193,6 +197,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
                 setReadingWidth,
                 toggleBlueprint,
                 setCommandPaletteOpen,
+                setShortcutsOpen,
             }}
         >
             {children}

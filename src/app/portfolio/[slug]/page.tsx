@@ -17,11 +17,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (!item) {
         return { title: "Project not found" };
     }
+    const ogImage = `${SITE_URL}/og/portfolio-${item.slug.replace(/[^a-z0-9_-]/gi, "-")}.png`;
     return {
         title: item.title,
         description: item.description || SITE.description,
         alternates: {
             canonical: `${SITE_URL}/portfolio/${item.slug}`,
+        },
+        openGraph: {
+            type: "article",
+            title: item.title,
+            description: item.description || SITE.description,
+            images: [{ url: ogImage, width: 1200, height: 630, alt: item.title }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: item.title,
+            description: item.description || SITE.description,
+            images: [ogImage],
         },
     };
 }

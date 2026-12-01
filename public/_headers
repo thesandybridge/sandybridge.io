@@ -21,6 +21,9 @@
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /md/*
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=300, stale-while-revalidate=3600

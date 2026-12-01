@@ -35,6 +35,7 @@ function main() {
         "sitemap.xml",
         "llms.txt",
         "llms-full.txt",
+        "og/home.png",
         "data/search-index.json",
         "md/index.md",
         "md/blog.md",
@@ -62,11 +63,13 @@ function main() {
     for (const post of publishedPosts) {
         assertExists(path.join("blog", `${post.slug}.html`));
         assertExists(path.join("md", "blog", `${post.slug}.md`));
+        assertExists(path.join("og", `blog-${post.slug.replace(/[^a-z0-9_-]/gi, "-")}.png`));
     }
 
     for (const item of getAllPortfolioItems()) {
         assertExists(path.join("portfolio", `${item.slug}.html`));
         assertExists(path.join("md", "portfolio", `${item.slug}.md`));
+        assertExists(path.join("og", `portfolio-${item.slug.replace(/[^a-z0-9_-]/gi, "-")}.png`));
     }
 
     for (const til of getAllTilEntries()) {

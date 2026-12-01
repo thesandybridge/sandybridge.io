@@ -4,14 +4,12 @@ import { describe, expect, it } from "vitest";
 import { getAllBlogPosts, getAllPortfolioItems, getAllTilEntries, getNowPage } from "../src/lib/content";
 
 describe("sandybridge.io content integrity", () => {
-    it("loads published blog posts and excludes drafts by default", () => {
+    it("loads all 10 published blog posts including The Plane We're Rebuilding and respects draft flag", () => {
         const published = getAllBlogPosts();
-        const all = getAllBlogPosts({ includeDrafts: true });
 
-        expect(published.length).toBeGreaterThanOrEqual(9);
+        expect(published.length).toBe(10);
         expect(published.every((p) => !p.draft)).toBe(true);
-        expect(all.some((p) => p.draft && p.slug === "building_a_plane_mid_flight")).toBe(true);
-        expect(published.some((p) => p.slug === "building_a_plane_mid_flight")).toBe(false);
+        expect(published.some((p) => p.slug === "building_a_plane_mid_flight")).toBe(true);
     });
 
     it("has unique slugs across blog, portfolio, and TIL collections", () => {

@@ -13,7 +13,7 @@ interface MiddlewareContext {
 }
 
 const CONTENT_SIGNAL = "search=yes, ai-input=yes, ai-train=no";
-const STATIC_PREFIXES = ["/_next/", "/api/", "/data/", "/wasm/", "/assets/", "/md/", "/.well-known/"];
+const STATIC_PREFIXES = ["/_next/", "/api/", "/data/", "/wasm/", "/assets/", "/og/", "/md/", "/.well-known/"];
 const STATIC_EXT_REGEX = /\.[a-z0-9]+$/i;
 
 function parseQuality(param: string | undefined): number {

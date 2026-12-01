@@ -10,6 +10,7 @@ next-env.d.ts
 # Generated static artifacts (rebuilt by `pnpm content:build`)
 public/data/
 public/md/
+public/og/
 public/.well-known/
 public/feed.xml
 public/atom.xml
