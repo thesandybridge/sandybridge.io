@@ -64,7 +64,7 @@ function CoreTile({
     onActivate: (id: string) => void;
 }) {
     const isPine = node.accent === "pine";
-    const cardClasses = `group flex flex-col justify-between rounded-[var(--radius-sm)] border p-3 transition-all duration-150 ${
+    const cardClasses = `group flex min-w-0 flex-col justify-between rounded-[var(--radius-sm)] border p-2.5 sm:p-3 transition-all duration-150 ${
         isActive
             ? isPine
                 ? "border-pine bg-surface shadow-[var(--shadow-subtle)]"
@@ -74,11 +74,13 @@ function CoreTile({
 
     const inner = (
         <>
-            <div className="flex items-center justify-between gap-1 font-mono text-[0.62rem] uppercase tracking-[0.1em]">
-                <span className={isPine ? "text-pine" : "text-accent"}>{node.code}</span>
-                <span className="text-ink-muted">{node.external ? "↗" : "→"}</span>
+            <div className="flex min-w-0 items-center justify-between gap-1 font-mono text-[0.58rem] uppercase tracking-[0.08em] sm:text-[0.62rem] sm:tracking-[0.1em]">
+                <span className={`truncate ${isPine ? "text-pine" : "text-accent"}`}>{node.code}</span>
+                <span className="shrink-0 text-ink-muted">{node.external ? "↗" : "→"}</span>
             </div>
-            <div className="mt-1.5 font-editorial text-sm font-semibold text-ink">{node.label}</div>
+            <div className="mt-1.5 truncate font-editorial text-[0.82rem] font-semibold text-ink sm:text-sm">
+                {node.label}
+            </div>
         </>
     );
 
@@ -127,12 +129,12 @@ export function RingBusSchematic({
             className="glass-panel relative overflow-hidden rounded-[var(--radius-lg)] p-4 sm:p-5"
         >
             {/* Die plate header */}
-            <div className="flex items-center justify-between border-b border-border pb-2.5 font-mono text-[0.65rem] uppercase tracking-[0.12em]">
-                <span className="inline-flex items-center gap-1.5 text-accent">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                    DIE REV 03 · RING BUS
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] sm:text-[0.65rem] sm:tracking-[0.12em]">
+                <span className="inline-flex min-w-0 items-center gap-1.5 text-accent">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    <span className="truncate">DIE REV 03 · RING BUS</span>
                 </span>
-                <span className="text-ink-muted">32NM · 2011→2026</span>
+                <span className="shrink-0 text-ink-muted">32NM · 2011→2026</span>
             </div>
 
             {/* Clean non-overlapping 3-tier silicon topology: Top Cores -> Ring Bus -> Bottom Cores */}
@@ -205,7 +207,7 @@ export function RingBusSchematic({
                         <circle cx="272" cy="34" r="2.75" fill="var(--accent)" />
                     </svg>
 
-                    <span className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-[5px] border border-accent-border bg-surface px-3 py-1 font-mono text-[0.65rem] tracking-[0.08em] text-ink shadow-[var(--shadow-subtle)]">
+                    <span className="relative z-10 inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-[5px] border border-accent-border bg-surface px-2.5 py-0.5 font-mono text-[0.6rem] tracking-[0.06em] text-ink shadow-[var(--shadow-subtle)] sm:px-3 sm:py-1 sm:text-[0.65rem] sm:tracking-[0.08em]">
                         <span className="text-accent">RING BUS</span>
                         <span className="text-ink-muted">·</span>
                         <span>

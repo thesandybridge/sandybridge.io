@@ -38,12 +38,12 @@ export function DemoEmbed({ demoId }: { demoId: "sha3" | "raft" | "drag-tree" })
               : "Interactive Sandbox · @dnd-block-tree/react";
 
     return (
-        <section className="my-8 overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
-            <div className="flex items-center justify-between border-b border-border bg-surface-subtle/60 px-4 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.11em]">
-                <span className="text-accent">{label}</span>
-                <span className="text-ink-muted">Runs locally in browser</span>
+        <section className="my-8 min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border bg-surface-subtle/60 px-3.5 py-2.5 font-mono text-[0.66rem] uppercase tracking-[0.1em] sm:px-4 sm:text-[0.7rem] sm:tracking-[0.11em]">
+                <span className="min-w-0 break-words text-accent">{label}</span>
+                <span className="shrink-0 text-ink-muted">Runs locally in browser</span>
             </div>
-            <div className="p-4 sm:p-5">
+            <div className="min-w-0 overflow-x-auto p-3 sm:p-5">
                 {demoId === "sha3" && <Sha3Demo />}
                 {demoId === "raft" && <RaftDemo />}
                 {demoId === "drag-tree" && <DragTreeDemo />}

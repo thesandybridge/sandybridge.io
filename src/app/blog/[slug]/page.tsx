@@ -126,13 +126,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     {newerPost ? (
                         <Link
                             href={`/blog/${newerPost.slug}`}
-                            className="group rounded-[var(--radius-md)] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
+                            className="group min-w-0 rounded-[var(--radius-md)] border border-border bg-surface p-4 transition-colors hover:border-border-strong"
                         >
                             <span className="inline-flex items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted">
                                 <ArrowLeft className="h-3 w-3" aria-hidden="true" />
                                 Newer
                             </span>
-                            <p className="mt-1.5 font-medium text-ink transition-colors group-hover:text-accent">
+                            <p className="mt-1.5 break-words font-medium text-ink transition-colors group-hover:text-accent">
                                 {newerPost.title}
                             </p>
                         </Link>
@@ -143,13 +143,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     {olderPost && (
                         <Link
                             href={`/blog/${olderPost.slug}`}
-                            className="group rounded-[var(--radius-md)] border border-border bg-surface p-4 text-right transition-colors hover:border-border-strong"
+                            className="group min-w-0 rounded-[var(--radius-md)] border border-border bg-surface p-4 text-right transition-colors hover:border-border-strong"
                         >
                             <span className="inline-flex items-center justify-end gap-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted">
                                 Older
                                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
                             </span>
-                            <p className="mt-1.5 font-medium text-ink transition-colors group-hover:text-accent">
+                            <p className="mt-1.5 break-words font-medium text-ink transition-colors group-hover:text-accent">
                                 {olderPost.title}
                             </p>
                         </Link>

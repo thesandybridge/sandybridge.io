@@ -59,7 +59,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
             </div>
 
             <header className="grid gap-8 border-b border-border pb-8 lg:grid-cols-12">
-                <div className="space-y-4 lg:col-span-8">
+                <div className="min-w-0 space-y-4 lg:col-span-8">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.11em]">
                         <span className="text-accent">{item.category}</span>
                         <span className="text-ink-muted">·</span>
@@ -100,7 +100,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
                     </div>
                 </div>
 
-                <aside className="lg:col-span-4">
+                <aside className="min-w-0 lg:col-span-4">
                     <div className="glass-panel rounded-[var(--radius-md)] p-4 space-y-2.5 font-mono text-xs">
                         <div className="border-b border-border pb-2 text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted">
                             Links &amp; Artifacts

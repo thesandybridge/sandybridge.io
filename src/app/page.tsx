@@ -14,18 +14,18 @@ export default function HomePage() {
     const recentTils = allTils.slice(0, 3);
 
     return (
-        <div className="relative">
+        <div className="relative overflow-x-clip">
             {/* Subtle architectural grid backdrop behind hero */}
             <div
                 aria-hidden="true"
                 className="hero-grid-bg pointer-events-none absolute inset-x-0 top-0 h-[480px]"
             />
 
-            <div className="relative mx-auto max-w-[var(--site-max-width)] px-4 py-10 sm:px-6 sm:py-16 space-y-20">
+            <div className="relative mx-auto max-w-[var(--site-max-width)] px-4 py-8 sm:px-6 sm:py-16 space-y-16 sm:space-y-20">
                 {/* Architectural Hero + Sandy Bridge Ring-Bus Schematic */}
-                <section className="space-y-10">
-                    <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-                        <div className="space-y-6 lg:col-span-7">
+                <section className="space-y-8 sm:space-y-10">
+                    <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+                        <div className="min-w-0 space-y-6 lg:col-span-7">
                             <div
                                 style={{ ["--stagger-delay" as string]: "0ms" }}
                                 className="glass-panel sb-stagger inline-flex max-w-full items-center gap-2.5 rounded-full px-3.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.13em] text-ink-secondary"
@@ -36,7 +36,8 @@ export default function HomePage() {
                                 />
                                 <span className="text-accent">@{SITE.handle}</span>
                                 <span className="text-ink-muted">·</span>
-                                <span className="truncate">{SITE.location}</span>
+                                <span className="sm:hidden">Lehigh Valley, PA</span>
+                                <span className="hidden sm:inline">{SITE.location}</span>
                             </div>
 
                             <div className="space-y-4">
@@ -100,7 +101,7 @@ export default function HomePage() {
 
                         <div
                             style={{ ["--stagger-delay" as string]: "140ms" }}
-                            className="sb-stagger lg:col-span-5 lg:pt-2"
+                            className="sb-stagger min-w-0 lg:col-span-5 lg:pt-2"
                         >
                             <RingBusSchematic
                                 postCount={allPosts.length}
@@ -115,29 +116,37 @@ export default function HomePage() {
                         style={{ ["--stagger-delay" as string]: "210ms" }}
                         className="glass-panel sb-stagger grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] bg-border lg:grid-cols-4"
                     >
-                        <div className="bg-surface/95 px-4 py-3.5">
-                            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
+                        <div className="min-w-0 bg-surface/95 px-3 py-3 sm:px-4 sm:py-3.5">
+                            <dt className="font-mono text-[0.63rem] uppercase tracking-[0.11em] text-ink-muted sm:text-[0.65rem]">
                                 Alter-Ego
                             </dt>
-                            <dd className="mt-1 font-mono text-xs text-accent">@{SITE.handle} · Est. 2011</dd>
+                            <dd className="mt-1 break-words font-mono text-[0.72rem] text-accent sm:text-xs">
+                                @{SITE.handle} · Est. 2011
+                            </dd>
                         </div>
-                        <div className="bg-surface/95 px-4 py-3.5">
-                            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
+                        <div className="min-w-0 bg-surface/95 px-3 py-3 sm:px-4 sm:py-3.5">
+                            <dt className="font-mono text-[0.63rem] uppercase tracking-[0.11em] text-ink-muted sm:text-[0.65rem]">
                                 Studio
                             </dt>
-                            <dd className="mt-1 font-mono text-xs text-pine">M.F. Miller Supply Co.</dd>
+                            <dd className="mt-1 break-words font-mono text-[0.72rem] text-pine sm:text-xs">
+                                M.F. Miller Supply Co.
+                            </dd>
                         </div>
-                        <div className="bg-surface/95 px-4 py-3.5">
-                            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
+                        <div className="min-w-0 bg-surface/95 px-3 py-3 sm:px-4 sm:py-3.5">
+                            <dt className="font-mono text-[0.63rem] uppercase tracking-[0.11em] text-ink-muted sm:text-[0.65rem]">
                                 Core Stack
                             </dt>
-                            <dd className="mt-1 font-mono text-xs text-ink">Swift 6 · Rust · WASM · TS</dd>
+                            <dd className="mt-1 break-words font-mono text-[0.72rem] text-ink sm:text-xs">
+                                Swift 6 · Rust · WASM · TS
+                            </dd>
                         </div>
-                        <div className="bg-surface/95 px-4 py-3.5">
-                            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
+                        <div className="min-w-0 bg-surface/95 px-3 py-3 sm:px-4 sm:py-3.5">
+                            <dt className="font-mono text-[0.63rem] uppercase tracking-[0.11em] text-ink-muted sm:text-[0.65rem]">
                                 Posture
                             </dt>
-                            <dd className="mt-1 font-mono text-xs text-ink">Zero Trackers · Agent Ready</dd>
+                            <dd className="mt-1 break-words font-mono text-[0.72rem] text-ink sm:text-xs">
+                                Zero Trackers · Agent Ready
+                            </dd>
                         </div>
                     </dl>
                 </section>
@@ -203,7 +212,7 @@ export default function HomePage() {
                                         {prop.summary}
                                     </p>
                                 </div>
-                                <p className="mt-4 pt-3 border-t border-border/70 font-mono text-[0.7rem] text-ink-muted group-hover:text-ink">
+                                <p className="mt-4 truncate pt-3 border-t border-border/70 font-mono text-[0.7rem] text-ink-muted group-hover:text-ink">
                                     {prop.displayUrl}
                                 </p>
                             </a>

@@ -31,7 +31,7 @@ export function ShortcutsModal() {
                 <Dialog.Overlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px]" />
                 <Dialog.Content
                     aria-label="Keyboard shortcuts"
-                    className="fixed left-1/2 top-[14vh] z-50 w-[calc(100%-2rem)] max-w-[520px] -translate-x-1/2 overflow-hidden rounded-[var(--radius-lg)] border border-border-strong bg-surface shadow-[var(--shadow-panel)]"
+                    className="fixed left-1/2 top-[10vh] z-50 max-h-[82dvh] w-[calc(100vw-1.5rem)] max-w-[520px] -translate-x-1/2 overflow-y-auto rounded-[var(--radius-lg)] border border-border-strong bg-surface shadow-[var(--shadow-panel)]"
                 >
                     <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
                         <div>

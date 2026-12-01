@@ -44,5 +44,9 @@ export function ProseEnhancer({ children }: { children: React.ReactNode }) {
         };
     }, []);
 
-    return <div ref={containerRef}>{children}</div>;
+    return (
+        <div ref={containerRef} className="min-w-0 w-full">
+            {children}
+        </div>
+    );
 }

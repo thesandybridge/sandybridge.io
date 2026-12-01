@@ -3,22 +3,28 @@
 .sha3Demo {
     border: 1px solid var(--secondary-bg);
     border-radius: 4px;
-    padding: 1rem;
+    padding: 0.75rem;
     background: var(--secondary-bg);
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    margin: 1.5rem 0;
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .sha3DemoHeader {
     display: flex;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
     align-items: center;
+    min-width: 0;
 }
 
 .sha3DemoInput {
-    flex: 1;
+    flex: 1 1 160px;
+    min-width: 0;
+    width: 100%;
     background: var(--primary-bg);
     border: 1px solid var(--border);
     border-radius: 3px;
@@ -59,6 +65,7 @@
 
 .sha3DemoButtons {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 

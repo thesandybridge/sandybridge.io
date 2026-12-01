@@ -27,10 +27,10 @@ export function SiteFooter() {
     } = usePreferences();
 
     return (
-        <footer className="relative z-10 mt-16 border-t border-border pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:mt-24 md:pb-0">
+        <footer className="relative z-10 mt-16 border-t border-border pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:mt-24 md:pb-0">
             <div className="mx-auto max-w-[var(--site-max-width)] px-4 py-10 sm:px-6 sm:py-12">
                 <div className="grid gap-10 md:grid-cols-12">
-                    <div className="space-y-3 md:col-span-5">
+                    <div className="min-w-0 space-y-3 md:col-span-5">
                         <Link
                             href="/"
                             onClick={(event) => {
@@ -80,7 +80,7 @@ export function SiteFooter() {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
+                    <div className="grid min-w-0 grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8 md:col-span-7">
                         <div>
                             <h2 className="section-kicker mb-2.5">Notebook</h2>
                             <ul className="space-y-1 text-sm text-ink-secondary">

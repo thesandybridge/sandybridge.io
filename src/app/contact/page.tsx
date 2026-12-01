@@ -22,11 +22,11 @@ export default function ContactPage() {
             />
 
             <div className="grid gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-7">
+                <div className="min-w-0 lg:col-span-7">
                     <ContactForm />
                 </div>
 
-                <aside className="space-y-6 lg:col-span-5">
+                <aside className="min-w-0 space-y-6 lg:col-span-5">
                     <div className="glass-panel rounded-[var(--radius-lg)] p-6 space-y-4">
                         <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-accent">
                             Direct Channels
@@ -71,7 +71,7 @@ export default function ContactPage() {
                                                 href={social.href}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1.5 text-ink-secondary transition-colors hover:text-accent"
+                                                className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 break-all text-ink-secondary transition-colors hover:text-accent"
                                             >
                                                 <span>{social.label}</span>
                                                 <span className="text-ink-muted">({social.handle})</span>

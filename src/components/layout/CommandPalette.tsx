@@ -93,7 +93,7 @@ export function CommandPalette() {
                 <Dialog.Overlay className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px]" />
                 <Dialog.Content
                     aria-label="Command palette"
-                    className="fixed left-1/2 top-[12vh] z-50 w-[calc(100%-2rem)] max-w-[620px] -translate-x-1/2 overflow-hidden rounded-[var(--radius-lg)] border border-border-strong bg-surface shadow-[var(--shadow-panel)]"
+                    className="fixed left-1/2 top-[8vh] z-50 w-[calc(100vw-1.5rem)] max-w-[620px] -translate-x-1/2 overflow-hidden rounded-[var(--radius-lg)] border border-border-strong bg-surface shadow-[var(--shadow-panel)] sm:top-[12vh]"
                 >
                     <Dialog.Title className="sr-only">Command palette and site search</Dialog.Title>
                     <Dialog.Description className="sr-only">

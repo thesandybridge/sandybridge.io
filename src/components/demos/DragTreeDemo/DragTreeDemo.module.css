@@ -4,8 +4,14 @@
     display: grid;
     grid-template-columns: 1fr 280px;
     gap: 1rem;
-    margin: 1.5rem 0;
+    margin: 0;
     align-items: stretch;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dragTreeDemo > * {
+    min-width: 0;
 }
 
 @media (max-width: 768px) {
