@@ -148,21 +148,21 @@ export function RingBusSchematic({
                     ))}
                 </div>
 
-                {/* Dedicated Ring-Bus Interconnect Layer (zero overlap) */}
-                <div className="relative flex items-center justify-center py-1">
+                {/* Dedicated Ring-Bus Interconnect Layer (auto-sized HTML pill over SVG bus tracks) */}
+                <div className="relative flex h-12 items-center justify-center">
                     <svg
-                        viewBox="0 0 360 44"
+                        viewBox="0 0 360 48"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                         aria-hidden="true"
-                        className="h-11 w-full"
+                        className="pointer-events-none absolute inset-0 h-full w-full"
                     >
                         {/* Vertical bus taps from top & bottom cores */}
                         <line
                             x1="88"
                             y1="0"
                             x2="88"
-                            y2="44"
+                            y2="48"
                             stroke="var(--border-strong)"
                             strokeWidth="1.2"
                         />
@@ -170,28 +170,28 @@ export function RingBusSchematic({
                             x1="272"
                             y1="0"
                             x2="272"
-                            y2="44"
+                            y2="48"
                             stroke="var(--border-strong)"
                             strokeWidth="1.2"
                         />
 
                         {/* Bidirectional Ring Bus track */}
                         <rect
-                            x="32"
-                            y="13"
-                            width="296"
-                            height="18"
-                            rx="9"
+                            x="16"
+                            y="14"
+                            width="328"
+                            height="20"
+                            rx="10"
                             stroke="var(--accent)"
                             strokeOpacity="0.45"
                             strokeWidth="1.3"
                             fill="var(--bg)"
                         />
                         <line
-                            x1="44"
-                            y1="22"
-                            x2="316"
-                            y2="22"
+                            x1="30"
+                            y1="24"
+                            x2="330"
+                            y2="24"
                             stroke="var(--pine)"
                             strokeOpacity="0.38"
                             strokeWidth="1"
@@ -199,34 +199,19 @@ export function RingBusSchematic({
                         />
 
                         {/* Bus tap solder nodes */}
-                        <circle cx="88" cy="13" r="2.75" fill="var(--accent)" />
-                        <circle cx="272" cy="13" r="2.75" fill="var(--accent)" />
-                        <circle cx="88" cy="31" r="2.75" fill="var(--pine)" />
-                        <circle cx="272" cy="31" r="2.75" fill="var(--accent)" />
-
-                        {/* Central Ring Bus die label */}
-                        <rect
-                            x="114"
-                            y="9"
-                            width="132"
-                            height="26"
-                            rx="5"
-                            fill="var(--surface)"
-                            stroke="var(--accent-border)"
-                            strokeWidth="1"
-                        />
-                        <text
-                            x="180"
-                            y="25.5"
-                            textAnchor="middle"
-                            fill="var(--ink)"
-                            fontSize="8.5"
-                            fontFamily="var(--font-mono)"
-                            letterSpacing="1"
-                        >
-                            RING BUS · {postCount}P · {projectCount}W · {tilCount}T
-                        </text>
+                        <circle cx="88" cy="14" r="2.75" fill="var(--accent)" />
+                        <circle cx="272" cy="14" r="2.75" fill="var(--accent)" />
+                        <circle cx="88" cy="34" r="2.75" fill="var(--pine)" />
+                        <circle cx="272" cy="34" r="2.75" fill="var(--accent)" />
                     </svg>
+
+                    <span className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap rounded-[5px] border border-accent-border bg-surface px-3 py-1 font-mono text-[0.65rem] tracking-[0.08em] text-ink shadow-[var(--shadow-subtle)]">
+                        <span className="text-accent">RING BUS</span>
+                        <span className="text-ink-muted">·</span>
+                        <span>
+                            {postCount}P · {projectCount}W · {tilCount}T
+                        </span>
+                    </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
