@@ -49,36 +49,47 @@ export default function BlogIndexPage() {
                 </a>
             </div>
 
-            <div className="divide-y divide-border overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
-                {posts.map((post) => (
-                    <article key={post.slug}>
-                        <Link
-                            href={`/blog/${post.slug}`}
-                            className="group flex flex-col gap-3 px-5 py-5 transition-colors hover:bg-surface-subtle/60 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-6"
-                        >
-                            <div className="min-w-0 space-y-1.5">
-                                <h2 className="font-editorial text-lg font-semibold text-ink transition-colors group-hover:text-accent">
+            <div className="notebook-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
+                {posts.map((post, idx) => (
+                    <article
+                        key={post.slug}
+                        className="notebook-cell grid gap-2 p-5 transition-colors hover:bg-surface-subtle/45 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-6 sm:py-6"
+                    >
+                        <div className="space-y-0.5 font-mono text-xs sm:col-span-3">
+                            <div className="text-[0.68rem] uppercase tracking-[0.14em] text-accent">
+                                No. {String(idx + 1).padStart(2, "0")}
+                            </div>
+                            <time dateTime={post.date} className="block text-ink-muted">
+                                {formatDisplayDate(post.date)}
+                            </time>
+                        </div>
+
+                        <div className="min-w-0 space-y-1.5 sm:col-span-7">
+                            <h2 className="font-editorial text-xl font-semibold text-ink sm:text-[1.35rem]">
+                                <Link
+                                    href={`/blog/${post.slug}`}
+                                    className="transition-colors hover:text-accent"
+                                >
                                     {post.title}
-                                </h2>
-                                {post.description && (
-                                    <p className="text-sm leading-relaxed text-ink-secondary">
-                                        {post.description}
-                                    </p>
-                                )}
-                                {post.tags.length > 0 && (
-                                    <div className="flex flex-wrap gap-2 pt-0.5 font-mono text-[0.7rem] text-ink-muted">
-                                        {post.tags.map((tag) => (
-                                            <span key={tag}>#{tag}</span>
-                                        ))}
-                                    </div>
-                                )}
-                            </div>
-                            <div className="flex shrink-0 items-center gap-3 font-mono text-xs text-ink-muted">
-                                <span>{post.readingMinutes} min read</span>
-                                <span>·</span>
-                                <time dateTime={post.date}>{formatDisplayDate(post.date)}</time>
-                            </div>
-                        </Link>
+                                </Link>
+                            </h2>
+                            {post.description && (
+                                <p className="text-sm leading-relaxed text-ink-secondary">
+                                    {post.description}
+                                </p>
+                            )}
+                            {post.tags.length > 0 && (
+                                <div className="flex flex-wrap gap-2 pt-0.5 font-mono text-[0.7rem] text-ink-muted">
+                                    {post.tags.map((tag) => (
+                                        <span key={tag}>#{tag}</span>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="font-mono text-xs uppercase text-ink-muted sm:col-span-2 sm:text-right">
+                            {post.readingMinutes} min
+                        </div>
                     </article>
                 ))}
             </div>

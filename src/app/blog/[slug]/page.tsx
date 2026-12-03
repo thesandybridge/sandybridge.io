@@ -70,7 +70,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     </Link>
                 </div>
 
-                <header className="max-w-3xl space-y-4 border-b border-border pb-8">
+                <header className="glass-panel mt-4 max-w-4xl space-y-4 rounded-2xl p-6 sm:mt-6 sm:p-8">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-ink-muted">
                         <time dateTime={post.date} className="text-accent">
                             {formatDisplayDate(post.date)}
@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         <span>{post.rendered.wordCount.toLocaleString()} words</span>
                     </div>
 
-                    <h1 className="font-editorial text-3xl font-semibold leading-[1.14] tracking-[-0.03em] text-ink sm:text-4xl">
+                    <h1 className="font-editorial text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.75rem]">
                         {post.title}
                     </h1>
 
@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 <Link
                                     key={tag}
                                     href={`/blog/tag/${encodeURIComponent(tag.toLowerCase())}`}
-                                    className="rounded-[var(--radius-xs)] border border-border bg-surface-subtle px-2.5 py-0.5 font-mono text-[0.7rem] text-ink-muted transition-colors hover:border-accent-border hover:text-accent"
+                                    className="rounded-[var(--radius-xs)] border border-border bg-surface-subtle px-2.5 py-0.5 font-mono text-[0.72rem] text-ink-muted transition-colors hover:border-accent-border hover:text-accent"
                                 >
                                     #{tag}
                                 </Link>

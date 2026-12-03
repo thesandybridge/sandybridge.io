@@ -94,9 +94,9 @@ export default function UsesPage() {
                 metaValue="December 2026"
             />
 
-            <div className="notebook-bento grid gap-px overflow-hidden rounded-[var(--radius-lg)] md:grid-cols-2">
+            <div className="notebook-bento grid gap-px overflow-hidden rounded-2xl shadow-[var(--shadow-glass)] md:grid-cols-2">
                 {GROUPS.map((group) => (
-                    <section key={group.kicker} className="notebook-cell p-6 space-y-4">
+                    <section key={group.kicker} className="notebook-cell space-y-4 p-6 sm:p-7">
                         <h2 className="section-kicker">{group.kicker}</h2>
                         <dl className="divide-y divide-border/70">
                             {group.items.map((item) => (

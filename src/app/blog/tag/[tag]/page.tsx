@@ -43,15 +43,15 @@ export default async function BlogTagPage({ params }: { params: Promise<{ tag: s
                 description={`Showing ${matching.length} ${matching.length === 1 ? "essay" : "essays"} filed under #${decoded}.`}
             />
 
-            <div className="divide-y divide-border overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
+            <div className="notebook-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
                 {matching.map((post) => (
                     <Link
                         key={post.slug}
                         href={`/blog/${post.slug}`}
-                        className="group flex flex-col gap-2 px-5 py-5 transition-colors hover:bg-surface-subtle/60 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-6"
+                        className="notebook-cell group flex flex-col gap-2 p-5 transition-colors hover:bg-surface-subtle/50 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-6 sm:py-6"
                     >
-                        <div className="min-w-0 space-y-1">
-                            <h2 className="font-editorial text-lg font-semibold text-ink transition-colors group-hover:text-accent">
+                        <div className="min-w-0 space-y-1.5">
+                            <h2 className="font-editorial text-xl font-semibold text-ink transition-colors group-hover:text-accent">
                                 {post.title}
                             </h2>
                             {post.description && (

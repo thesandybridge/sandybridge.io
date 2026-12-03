@@ -31,10 +31,10 @@ export function SiteHeader() {
                     className="group flex min-h-[48px] min-w-0 items-center gap-2.5 text-ink no-underline md:min-h-0"
                 >
                     <SandyBridgeMark
-                        size={23}
+                        size={24}
                         className="shrink-0 text-accent transition-transform duration-200 group-hover:scale-105 md:h-[22px] md:w-[22px]"
                     />
-                    <span className="truncate font-mono text-[0.98rem] font-medium tracking-[-0.02em] text-ink md:text-[0.94rem]">
+                    <span className="truncate font-editorial text-[1.08rem] font-semibold tracking-[-0.025em] text-ink md:text-[1.04rem]">
                         {SITE.name}
                     </span>
                 </Link>
@@ -85,12 +85,9 @@ export function SiteHeader() {
                         type="button"
                         onClick={() => setCommandPaletteOpen(true)}
                         aria-label="Open command palette and search"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.95] cursor-pointer md:h-8 md:w-auto md:gap-2 md:rounded-[var(--radius-sm)] md:border md:border-border md:bg-surface-subtle/60 md:px-2.5 md:text-xs md:hover:border-border-strong"
+                        className="inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.96] cursor-pointer md:h-8 md:w-auto md:gap-2.5 md:rounded-[var(--radius-sm)] md:border md:border-border md:bg-surface-subtle/60 md:px-3 md:text-xs md:hover:border-border-strong"
                     >
-                        <Search
-                            className="h-[19px] w-[19px] md:h-3.5 md:w-3.5 md:text-ink-muted"
-                            aria-hidden="true"
-                        />
+                        <Search className="h-5 w-5 md:h-3.5 md:w-3.5 md:text-ink-muted" aria-hidden="true" />
                         <span className="hidden md:inline">Search</span>
                         <span className="hidden md:inline-flex">
                             <KbdChord keys={["⌘", "K"]} size="xs" />
@@ -101,10 +98,10 @@ export function SiteHeader() {
                         type="button"
                         onClick={toggleTheme}
                         aria-label="Toggle light and dark appearance"
-                        className="group relative inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.94] cursor-pointer md:h-8 md:w-8 md:rounded-[var(--radius-sm)] md:border md:border-border md:bg-surface-subtle/60 md:hover:border-border-strong"
+                        className="group relative inline-flex h-12 w-12 items-center justify-center rounded-full text-ink-secondary transition-all duration-200 hover:bg-surface-subtle hover:text-ink active:scale-[0.94] cursor-pointer md:h-8 md:w-8 md:rounded-[var(--radius-sm)] md:border md:border-border md:bg-surface-subtle/60 md:hover:border-border-strong"
                     >
                         <Sun
-                            className={`h-[19px] w-[19px] transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${
+                            className={`h-5 w-5 transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${
                                 (hydrated ? effectiveTheme : "dark") === "dark"
                                     ? "rotate-0 scale-100 opacity-100"
                                     : "pointer-events-none absolute rotate-90 scale-50 opacity-0"
@@ -112,7 +109,7 @@ export function SiteHeader() {
                             aria-hidden="true"
                         />
                         <Moon
-                            className={`h-[19px] w-[19px] transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${
+                            className={`h-5 w-5 transition-all duration-300 ease-[var(--ease-out-expo)] md:h-3.5 md:w-3.5 ${
                                 (hydrated ? effectiveTheme : "dark") === "light"
                                     ? "rotate-0 scale-100 opacity-100"
                                     : "pointer-events-none absolute -rotate-90 scale-50 opacity-0"

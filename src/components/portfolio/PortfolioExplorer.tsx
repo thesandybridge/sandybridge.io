@@ -66,11 +66,11 @@ export function PortfolioExplorer({ items }: { items: Array<Omit<PortfolioItemMe
                 })}
             </div>
 
-            <div className="notebook-bento grid gap-px overflow-hidden rounded-[var(--radius-lg)] md:grid-cols-2">
+            <div className="notebook-bento grid gap-px overflow-hidden rounded-2xl shadow-[var(--shadow-glass)] md:grid-cols-2">
                 {filtered.map((item) => (
                     <article
                         key={item.slug}
-                        className="notebook-cell group flex flex-col justify-between p-5 sm:p-6"
+                        className="notebook-cell group flex flex-col justify-between p-6 sm:p-7"
                     >
                         <div className="space-y-3">
                             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.68rem] uppercase tracking-[0.11em]">
@@ -113,7 +113,7 @@ export function PortfolioExplorer({ items }: { items: Array<Omit<PortfolioItemMe
                             )}
 
                             <div>
-                                <h2 className="font-editorial text-lg font-semibold text-ink">
+                                <h2 className="font-editorial text-xl font-semibold text-ink sm:text-[1.3rem]">
                                     <Link
                                         href={`/portfolio/${item.slug}`}
                                         className="transition-colors hover:text-accent"

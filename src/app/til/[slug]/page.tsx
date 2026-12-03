@@ -42,13 +42,13 @@ export default async function TilDetailPage({ params }: { params: Promise<{ slug
                 <span>All TIL notes</span>
             </Link>
 
-            <header className="max-w-3xl space-y-3 border-b border-border pb-6">
+            <header className="glass-panel max-w-4xl space-y-3 rounded-2xl p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
                     <span className="text-accent">TIL</span>
                     <span>·</span>
                     <time dateTime={entry.date}>{formatDisplayDate(entry.date)}</time>
                 </div>
-                <h1 className="font-editorial text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-3xl">
+                <h1 className="font-editorial text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-4xl">
                     {entry.title}
                 </h1>
                 {entry.description && <p className="text-base text-ink-secondary">{entry.description}</p>}

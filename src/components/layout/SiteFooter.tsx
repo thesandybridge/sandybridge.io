@@ -42,7 +42,7 @@ export function SiteFooter() {
                             className="inline-flex items-center gap-2.5 text-ink transition-colors hover:text-accent"
                         >
                             <SandyBridgeMark size={20} className="text-accent" />
-                            <span className="font-mono text-base font-medium">{SITE.name}</span>
+                            <span className="font-editorial text-lg font-medium">{SITE.name}</span>
                         </Link>
                         <p className="max-w-sm text-sm leading-relaxed text-ink-secondary">
                             Personal alter-ego, essays, and workshop archive of{" "}

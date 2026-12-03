@@ -58,7 +58,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
                 </Link>
             </div>
 
-            <header className="grid gap-8 border-b border-border pb-8 lg:grid-cols-12">
+            <header className="glass-panel grid gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-12">
                 <div className="min-w-0 space-y-4 lg:col-span-8">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.11em]">
                         <span className="text-accent">{item.category}</span>
@@ -78,7 +78,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
                         )}
                     </div>
 
-                    <h1 className="font-editorial text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+                    <h1 className="font-editorial text-3xl font-semibold leading-[1.06] tracking-[-0.032em] text-ink sm:text-5xl">
                         {item.title}
                     </h1>
 

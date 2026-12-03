@@ -59,15 +59,15 @@ export function TilExplorer({ entries }: { entries: Array<Omit<TilEntryMeta, "ra
                 })}
             </div>
 
-            <div className="divide-y divide-border overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
+            <div className="notebook-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
                 {visible.map((entry) => (
                     <Link
                         key={entry.slug}
                         href={`/til/${entry.slug}`}
-                        className="group flex flex-col gap-2 px-5 py-4 transition-colors hover:bg-surface-subtle/60 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                        className="notebook-cell group flex flex-col gap-2 p-5 transition-colors hover:bg-surface-subtle/50 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-6 sm:py-6"
                     >
-                        <div className="min-w-0 space-y-1">
-                            <h2 className="font-medium text-ink transition-colors group-hover:text-accent">
+                        <div className="min-w-0 space-y-1.5">
+                            <h2 className="font-editorial text-lg font-semibold text-ink transition-colors group-hover:text-accent sm:text-xl">
                                 {entry.title}
                             </h2>
                             {entry.description && (
