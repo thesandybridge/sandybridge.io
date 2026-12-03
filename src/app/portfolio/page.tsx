@@ -72,7 +72,7 @@ export default function PortfolioIndexPage() {
                     href={`${SITE.studio.url}/products`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-pine-border bg-pine-soft px-3.5 py-2 font-mono text-xs text-pine transition-colors hover:border-pine hover:text-ink"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border border-pine-border bg-pine-soft px-3.5 py-2 font-mono text-xs text-pine transition-colors hover:border-pine hover:bg-[color-mix(in_srgb,var(--pine)_16%,transparent)]"
                 >
                     <span>View studio products</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

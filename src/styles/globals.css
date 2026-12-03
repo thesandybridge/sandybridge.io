@@ -82,8 +82,9 @@
     left: 0.75rem;
     top: -4rem;
     z-index: 100;
-    background-color: var(--accent);
+    background-color: var(--accent-fill);
     color: var(--accent-ink);
+    border: 1px solid var(--accent-border);
     padding: 0.5rem 0.9rem;
     border-radius: var(--radius-sm);
     font-size: 0.875rem;

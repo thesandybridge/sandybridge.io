@@ -71,7 +71,7 @@ export default function HomePage() {
                             >
                                 <Link
                                     href="/blog"
-                                    className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-accent-border bg-accent-fill px-5 text-base font-medium text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_3px_rgba(0,0,0,0.28)] transition-all duration-200 hover:border-accent hover:bg-accent hover:text-accent-ink active:scale-[0.985] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm"
+                                    className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-accent-border bg-accent-fill px-5 text-base font-medium text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_3px_rgba(0,0,0,0.22)] transition-all duration-200 hover:brightness-110 active:scale-[0.985] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm"
                                 >
                                     <span>Read Writing</span>
                                     <ArrowRight
@@ -89,7 +89,7 @@ export default function HomePage() {
                                     href={SITE.studio.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex min-h-[50px] w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-pine-border bg-pine-soft px-5 text-base font-medium text-pine transition-all duration-200 hover:border-pine hover:text-ink active:scale-[0.985] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm"
+                                    className="inline-flex min-h-[50px] w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-pine-border bg-pine-soft px-5 text-base font-medium text-pine transition-all duration-200 hover:border-pine hover:bg-[color-mix(in_srgb,var(--pine)_16%,transparent)] active:scale-[0.985] sm:min-h-0 sm:h-10 sm:w-auto sm:text-sm"
                                 >
                                     <span>M.F. Miller Supply Co.</span>
                                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

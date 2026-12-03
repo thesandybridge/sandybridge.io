@@ -12,9 +12,9 @@
 
     /* Signature personal accent — Silicon Amber (Gruvbox heritage, WCAG AA tuned) */
     --accent: #e0a239;
-    --accent-fill: #3e2b0d;
-    --accent-border: rgba(224, 162, 57, 0.42);
-    --accent-ink: #0a0908;
+    --accent-fill: #54380c;
+    --accent-border: rgba(224, 162, 57, 0.48);
+    --accent-ink: #faf6ee;
     --accent-soft: rgba(224, 162, 57, 0.14);
 
     /* Ecosystem handshake — M.F. Miller Supply Co. Field Pine */
@@ -69,11 +69,11 @@
     --ink-muted: #6c675d;
 
     /* Signature personal accent — Burnished Ochre */
-    --accent: #9a620b;
-    --accent-fill: #855408;
-    --accent-border: rgba(154, 98, 11, 0.42);
+    --accent: #945c08;
+    --accent-fill: #855006;
+    --accent-border: rgba(133, 80, 6, 0.55);
     --accent-ink: #fbf8f1;
-    --accent-soft: rgba(154, 98, 11, 0.1);
+    --accent-soft: rgba(148, 92, 8, 0.105);
 
     /* Ecosystem handshake — Deep Heritage Pine */
     --pine: #1d4d35;

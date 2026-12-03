@@ -75,7 +75,7 @@ export function SiteHeader() {
                         href={SITE.studio.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hidden items-center gap-1 rounded-[var(--radius-sm)] border border-pine-border bg-pine-soft px-2.5 py-1 font-mono text-[0.7rem] text-pine transition-colors hover:border-pine hover:text-ink lg:inline-flex"
+                        className="hidden items-center gap-1 rounded-[var(--radius-sm)] border border-pine-border bg-pine-soft px-2.5 py-1 font-mono text-[0.7rem] text-pine transition-colors hover:border-pine hover:bg-[color-mix(in_srgb,var(--pine)_16%,transparent)] lg:inline-flex"
                     >
                         <span>Supply Co.</span>
                         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

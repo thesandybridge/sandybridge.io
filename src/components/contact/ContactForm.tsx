@@ -229,7 +229,7 @@ export function ContactForm() {
                 <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-accent-border bg-accent-fill px-4 py-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink disabled:opacity-50 cursor-pointer"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-accent-border bg-accent-fill px-5 text-sm font-medium text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_3px_rgba(0,0,0,0.22)] transition-all duration-200 hover:brightness-110 active:scale-[0.985] disabled:opacity-50 cursor-pointer sm:min-h-0 sm:h-10"
                 >
                     <Send className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{status === "submitting" ? "Sending..." : "Send message"}</span>

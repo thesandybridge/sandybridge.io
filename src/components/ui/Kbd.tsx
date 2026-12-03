@@ -26,7 +26,7 @@ export function Kbd({
         <kbd
             className={`inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-[5px] border font-mono font-medium leading-none tracking-normal ${
                 active
-                    ? "border-accent bg-accent text-accent-ink"
+                    ? "border-accent-border bg-accent-fill text-accent-ink"
                     : "border-border-strong/80 bg-surface text-ink-secondary shadow-[inset_0_-1px_0_var(--border-strong)]"
             } ${SIZE_CLASSES[size]} ${className}`}
         >

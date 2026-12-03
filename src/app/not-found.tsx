@@ -17,7 +17,7 @@ export default function NotFound() {
                 <div className="flex flex-wrap gap-3 pt-2 font-mono text-xs">
                     <Link
                         href="/"
-                        className="rounded-[var(--radius-sm)] border border-accent-border bg-accent-fill px-4 py-2 text-ink hover:border-accent hover:bg-accent hover:text-accent-ink"
+                        className="rounded-[var(--radius-sm)] border border-accent-border bg-accent-fill px-4 py-2 text-accent-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_3px_rgba(0,0,0,0.22)] transition-all hover:brightness-110"
                     >
                         Home
                     </Link>
