@@ -22,6 +22,11 @@
     --pine-border: rgba(116, 169, 136, 0.36);
     --pine-soft: rgba(27, 67, 48, 0.28);
 
+    /* Shared @mfmiller-supply-co/ui semantic aliases (mapped to sandybridge.io tokens) */
+    --copper: var(--pine);
+    --copper-border: var(--pine-border);
+    --copper-soft: var(--pine-soft);
+
     /* Authentic Supply Co. product dots */
     --product-homeberry: #d86e8f;
     --product-dispersion: #74a988;
@@ -55,6 +60,9 @@
     --success: #74a988;
     --warning: #e0a239;
     --error: #d87066;
+    --status-ok: var(--success);
+    --status-warn: var(--warning);
+    --status-err: var(--error);
 }
 
 [data-theme="light"] {
@@ -79,6 +87,11 @@
     --pine: #1d4d35;
     --pine-border: rgba(29, 77, 53, 0.35);
     --pine-soft: rgba(29, 77, 53, 0.09);
+
+    /* Shared @mfmiller-supply-co/ui semantic aliases (mapped to sandybridge.io tokens) */
+    --copper: var(--pine);
+    --copper-border: var(--pine-border);
+    --copper-soft: var(--pine-soft);
 
     --product-homeberry: #b81d4c;
     --product-dispersion: #1d4d35;
@@ -111,4 +124,7 @@
     --success: #1d4d35;
     --warning: #9a620b;
     --error: #a33e38;
+    --status-ok: var(--success);
+    --status-warn: var(--warning);
+    --status-err: var(--error);
 }

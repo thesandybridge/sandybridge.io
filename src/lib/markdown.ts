@@ -175,6 +175,12 @@ async function highlightCodeBlocks(html: string): Promise<string> {
     });
 }
 
+function wrapTables(html: string): string {
+    return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/g, (tableHtml) => {
+        return `<div class="studio-table-wrap" tabindex="0">${tableHtml}</div>`;
+    });
+}
+
 export async function renderMarkdown(rawMarkdown: string, title?: string): Promise<RenderedMarkdown> {
     const { cleaned: withoutDemo, demoId } = detectAndStripDemo(rawMarkdown);
     const cleaned = stripLeadingTitle(withoutDemo, title);
@@ -195,7 +201,7 @@ export async function renderMarkdown(rawMarkdown: string, title?: string): Promi
         .use(rehypeStringify, { allowDangerousHtml: true })
         .process(cleaned);
 
-    const html = await highlightCodeBlocks(String(file));
+    const html = wrapTables(await highlightCodeBlocks(String(file)));
 
     return {
         html,

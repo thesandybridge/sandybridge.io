@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../node_modules/@mfmiller-supply-co/ui/dist";
 @import "./tokens.css";
 @import "./themes.css";
 
@@ -17,6 +18,9 @@
     --color-pine: var(--pine);
     --color-pine-border: var(--pine-border);
     --color-pine-soft: var(--pine-soft);
+    --color-copper: var(--copper);
+    --color-copper-border: var(--copper-border);
+    --color-copper-soft: var(--copper-soft);
     --color-border: var(--border);
     --color-border-strong: var(--border-strong);
     --font-sans: var(--font-sans);
@@ -377,29 +381,82 @@ html[data-blueprint="on"] button {
     font-style: italic;
 }
 
-.notebook-prose table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.92rem;
-    display: block;
+.notebook-prose .studio-table-wrap {
+    margin: 1.75rem 0;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-subtle);
 }
 
-.notebook-prose th,
-.notebook-prose td {
-    border-bottom: 1px solid var(--border);
-    padding: 0.65rem 0.75rem;
+.notebook-prose .studio-table-wrap:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.notebook-prose table {
+    display: table;
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
     text-align: left;
-    color: var(--ink-secondary);
 }
 
-.notebook-prose th {
+.notebook-prose thead th {
+    background-color: var(--surface-subtle);
+    color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
-    color: var(--ink-muted);
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-strong);
+    vertical-align: bottom;
+    white-space: nowrap;
+}
+
+.notebook-prose tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+    color: var(--ink-secondary);
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: break-word;
+}
+
+.notebook-prose th + th,
+.notebook-prose td + td {
+    border-left: 1px solid var(--border);
+}
+
+.notebook-prose tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.notebook-prose tbody tr:nth-child(even) td {
+    background-color: color-mix(in srgb, var(--surface-subtle) 42%, transparent);
+}
+
+.notebook-prose tbody tr:hover td {
+    background-color: color-mix(in srgb, var(--surface-subtle) 75%, transparent);
+}
+
+.notebook-prose tbody td:first-child {
+    color: var(--ink);
     font-weight: 500;
+    white-space: nowrap;
+}
+
+.notebook-prose table code {
+    font-size: 0.82em;
+    padding: 0.08em 0.3em;
+    white-space: nowrap;
 }
 
 .notebook-prose img {
@@ -407,6 +464,67 @@ html[data-blueprint="on"] button {
     height: auto;
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
+}
+
+.notebook-prose img[data-lightbox-image="true"] {
+    cursor: zoom-in;
+    transition:
+        border-color 160ms var(--ease-standard),
+        opacity 160ms var(--ease-standard);
+}
+
+.notebook-prose img[data-lightbox-image="true"]:hover {
+    border-color: var(--accent-border);
+}
+
+.notebook-prose img[data-lightbox-image="true"]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+.notebook-prose .studio-code-wrap {
+    position: relative;
+}
+
+.notebook-prose .studio-code-wrap pre {
+    padding-right: 4.5rem;
+}
+
+.notebook-prose .studio-code-copy-btn {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    z-index: 2;
+    min-height: 28px;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface-subtle);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+        border-color var(--duration-fast) ease,
+        color var(--duration-fast) ease,
+        background-color var(--duration-fast) ease;
+}
+
+.notebook-prose .studio-code-copy-btn:hover {
+    border-color: var(--accent-border);
+    color: var(--ink);
+}
+
+.notebook-prose .studio-code-copy-btn[data-copied="true"] {
+    border-color: var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+}
+
+.notebook-prose .studio-code-copy-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 
 /* Subtle staggered entrance animations (respecting reduced motion) */

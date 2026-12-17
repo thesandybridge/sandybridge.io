@@ -1,2 +1,4 @@
 allowBuilds:
     esbuild: true
+minimumReleaseAgeExclude:
+  - '@mfmiller-supply-co/ui@0.2.0'

@@ -10,6 +10,7 @@ interface StoredPreferences {
     theme: ThemePreference;
     fontScale: FontScalePreference;
     readingWidth: ReadingWidthPreference;
+    bookmarkedSlugs: string[];
 }
 
 interface PreferencesContextValue {
@@ -17,6 +18,7 @@ interface PreferencesContextValue {
     effectiveTheme: "dark" | "light";
     fontScale: FontScalePreference;
     readingWidth: ReadingWidthPreference;
+    bookmarkedSlugs: string[];
     blueprint: boolean;
     commandPaletteOpen: boolean;
     shortcutsOpen: boolean;
@@ -25,6 +27,7 @@ interface PreferencesContextValue {
     toggleTheme: () => void;
     setFontScale: (next: FontScalePreference) => void;
     setReadingWidth: (next: ReadingWidthPreference) => void;
+    toggleBookmark: (slug: string) => void;
     toggleBlueprint: () => void;
     setCommandPaletteOpen: (open: boolean) => void;
     setShortcutsOpen: (open: boolean) => void;
@@ -35,6 +38,7 @@ const DEFAULT_PREFS: StoredPreferences = {
     theme: "dark",
     fontScale: "default",
     readingWidth: "standard",
+    bookmarkedSlugs: [],
 };
 
 const listeners = new Set<() => void>();
@@ -71,6 +75,9 @@ function readPreferencesSnapshot(): StoredPreferences {
                 parsed.readingWidth === "standard" || parsed.readingWidth === "wide"
                     ? parsed.readingWidth
                     : "standard",
+            bookmarkedSlugs: Array.isArray(parsed.bookmarkedSlugs)
+                ? parsed.bookmarkedSlugs.filter((item): item is string => typeof item === "string")
+                : [],
         };
         return cachedSnapshot;
     } catch {
@@ -178,6 +185,15 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
         writePreferences({ ...readPreferencesSnapshot(), readingWidth: next });
     }, []);
 
+    const toggleBookmark = useCallback((slug: string) => {
+        const current = readPreferencesSnapshot();
+        const exists = current.bookmarkedSlugs.includes(slug);
+        const nextSlugs = exists
+            ? current.bookmarkedSlugs.filter((item) => item !== slug)
+            : [...current.bookmarkedSlugs, slug];
+        writePreferences({ ...current, bookmarkedSlugs: nextSlugs });
+    }, []);
+
     const toggleBlueprint = useCallback(() => setBlueprint((prev) => !prev), []);
 
     return (
@@ -187,6 +203,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
                 effectiveTheme,
                 fontScale: prefs.fontScale,
                 readingWidth: prefs.readingWidth,
+                bookmarkedSlugs: prefs.bookmarkedSlugs,
                 blueprint,
                 commandPaletteOpen,
                 shortcutsOpen,
@@ -195,6 +212,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
                 toggleTheme,
                 setFontScale,
                 setReadingWidth,
+                toggleBookmark,
                 toggleBlueprint,
                 setCommandPaletteOpen,
                 setShortcutsOpen,

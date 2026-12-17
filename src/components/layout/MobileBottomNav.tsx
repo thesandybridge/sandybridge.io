@@ -1,5 +1,6 @@
 "use client";
 
+import { useScrollHideNav, useSwipeToDismiss, useSwipeUpToOpen } from "@mfmiller-supply-co/ui/hooks";
 import {
     ArrowRight,
     ArrowUpRight,
@@ -18,7 +19,6 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { useSwipeToDismiss, useSwipeUpToOpen } from "@/hooks/useSwipeToDismiss";
 import { SITE } from "@/lib/site";
 import { type FontScalePreference, type ThemePreference, usePreferences } from "./PreferencesProvider";
 
@@ -61,6 +61,11 @@ export function MobileBottomNav() {
     const [sheetOpen, setSheetOpen] = useState(false);
     const { theme, fontScale, setTheme, setFontScale, setCommandPaletteOpen } = usePreferences();
 
+    const navHidden = useScrollHideNav({
+        pathname,
+        forceVisible: sheetOpen,
+    });
+
     const openSheet = useCallback(() => setSheetOpen(true), []);
     const closeSheet = useCallback(() => setSheetOpen(false), []);
 
@@ -70,16 +75,21 @@ export function MobileBottomNav() {
     });
     const dockSwipe = useSwipeUpToOpen({
         onOpen: openSheet,
-        enabled: !sheetOpen,
+        enabled: !sheetOpen && !navHidden,
     });
 
-    // Lock background scroll and support Escape key while the mobile sheet is open.
+    // Lock background scroll, overscroll-behavior-y, and Escape key while the mobile sheet is open.
     useEffect(() => {
         if (!sheetOpen) {
             return;
         }
+        const html = document.documentElement;
         const prevOverflow = document.body.style.overflow;
+        const prevHtmlOverscroll = html.style.overscrollBehaviorY;
+        const prevBodyOverscroll = document.body.style.overscrollBehaviorY;
         document.body.style.overflow = "hidden";
+        html.style.overscrollBehaviorY = "none";
+        document.body.style.overscrollBehaviorY = "none";
 
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
@@ -91,6 +101,8 @@ export function MobileBottomNav() {
 
         return () => {
             document.body.style.overflow = prevOverflow;
+            html.style.overscrollBehaviorY = prevHtmlOverscroll;
+            document.body.style.overscrollBehaviorY = prevBodyOverscroll;
             window.removeEventListener("keydown", onKeyDown);
         };
     }, [sheetOpen, swipe]);
@@ -103,12 +115,18 @@ export function MobileBottomNav() {
         <>
             <nav
                 aria-label="Mobile bottom navigation"
+                aria-hidden={navHidden || undefined}
                 data-testid="mobile-bottom-nav"
-                className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1 md:hidden"
+                data-scroll-hidden={navHidden ? "true" : "false"}
+                className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform md:hidden ${
+                    navHidden ? "translate-y-[calc(100%+1.5rem)] opacity-0" : "translate-y-0 opacity-100"
+                }`}
             >
                 <div
                     ref={dockSwipe.dockRef}
-                    className="glass-bar pointer-events-auto mx-auto grid max-w-md grid-cols-5 rounded-2xl border border-[var(--glass-border)] p-1 shadow-[var(--shadow-panel)]"
+                    className={`glass-bar mx-auto grid max-w-md grid-cols-5 rounded-2xl border border-[var(--glass-border)] p-1 shadow-[var(--shadow-panel)] ${
+                        navHidden ? "pointer-events-none" : "pointer-events-auto"
+                    }`}
                 >
                     {PRIMARY_TABS.map((tab) => {
                         const Icon = tab.icon;

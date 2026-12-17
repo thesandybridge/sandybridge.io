@@ -1,6 +1,7 @@
 import { Rss } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BlogListReactionPills, BlogListReactionsProvider } from "@/components/blog/BlogListReactions";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { formatDisplayDate, getAllBlogPosts, getAllBlogTags } from "@/lib/content";
 
@@ -49,50 +50,60 @@ export default function BlogIndexPage() {
                 </a>
             </div>
 
-            <div className="notebook-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
-                {posts.map((post, idx) => (
-                    <article
-                        key={post.slug}
-                        className="notebook-cell grid gap-2 p-5 transition-colors hover:bg-surface-subtle/45 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-6 sm:py-6"
-                    >
-                        <div className="space-y-0.5 font-mono text-xs sm:col-span-3">
-                            <div className="text-[0.68rem] uppercase tracking-[0.14em] text-accent">
-                                No. {String(idx + 1).padStart(2, "0")}
-                            </div>
-                            <time dateTime={post.date} className="block text-ink-muted">
-                                {formatDisplayDate(post.date)}
-                            </time>
-                        </div>
-
-                        <div className="min-w-0 space-y-1.5 sm:col-span-7">
-                            <h2 className="font-editorial text-xl font-semibold text-ink sm:text-[1.35rem]">
-                                <Link
-                                    href={`/blog/${post.slug}`}
-                                    className="transition-colors hover:text-accent"
-                                >
-                                    {post.title}
-                                </Link>
-                            </h2>
-                            {post.description && (
-                                <p className="text-sm leading-relaxed text-ink-secondary">
-                                    {post.description}
-                                </p>
-                            )}
-                            {post.tags.length > 0 && (
-                                <div className="flex flex-wrap gap-2 pt-0.5 font-mono text-[0.7rem] text-ink-muted">
-                                    {post.tags.map((tag) => (
-                                        <span key={tag}>#{tag}</span>
-                                    ))}
+            <BlogListReactionsProvider slugs={posts.map((post) => post.slug)}>
+                <div className="notebook-bento divide-y divide-border overflow-hidden rounded-2xl shadow-[var(--shadow-glass)]">
+                    {posts.map((post, idx) => (
+                        <article
+                            key={post.slug}
+                            className="notebook-cell grid gap-2 p-5 transition-colors hover:bg-surface-subtle/45 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-6 sm:py-6"
+                        >
+                            <div className="space-y-0.5 font-mono text-xs sm:col-span-3">
+                                <div className="text-[0.68rem] uppercase tracking-[0.14em] text-accent">
+                                    No. {String(idx + 1).padStart(2, "0")}
                                 </div>
-                            )}
-                        </div>
+                                <time dateTime={post.date} className="block text-ink-muted">
+                                    {formatDisplayDate(post.date)}
+                                </time>
+                                {post.updated ? (
+                                    <span className="block text-[0.68rem] text-pine">Edited</span>
+                                ) : null}
+                            </div>
 
-                        <div className="font-mono text-xs uppercase text-ink-muted sm:col-span-2 sm:text-right">
-                            {post.readingMinutes} min
-                        </div>
-                    </article>
-                ))}
-            </div>
+                            <div className="min-w-0 space-y-1.5 sm:col-span-7">
+                                <h2 className="font-editorial text-xl font-semibold text-ink sm:text-[1.35rem]">
+                                    <Link
+                                        href={`/blog/${post.slug}`}
+                                        className="transition-colors hover:text-accent"
+                                    >
+                                        {post.title}
+                                    </Link>
+                                </h2>
+                                {post.description ? (
+                                    <p className="text-sm leading-relaxed text-ink-secondary">
+                                        {post.description}
+                                    </p>
+                                ) : null}
+                                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                                    {post.tags.length > 0 ? (
+                                        <div className="flex flex-wrap gap-2 font-mono text-[0.7rem] text-ink-muted">
+                                            {post.tags.map((tag) => (
+                                                <span key={tag}>#{tag}</span>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div />
+                                    )}
+                                    <BlogListReactionPills slug={post.slug} title={post.title} />
+                                </div>
+                            </div>
+
+                            <div className="font-mono text-xs uppercase text-ink-muted sm:col-span-2 sm:text-right">
+                                {post.readingMinutes} min
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </BlogListReactionsProvider>
         </div>
     );
 }

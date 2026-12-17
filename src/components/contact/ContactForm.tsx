@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusNotice } from "@mfmiller-supply-co/ui/primitives";
 import { CheckCircle2, Mail, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/site";
@@ -115,19 +116,23 @@ export function ContactForm() {
 
     if (status === "success") {
         return (
-            <div className="glass-panel rounded-[var(--radius-lg)] p-6 space-y-3">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-pine">
-                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                    <span>Sent</span>
-                </div>
-                <p className="text-sm text-ink">{feedback}</p>
-                <button
-                    type="button"
-                    onClick={() => setStatus("idle")}
-                    className="font-mono text-xs text-accent underline underline-offset-4 cursor-pointer"
+            <div className="glass-panel rounded-[var(--radius-lg)] p-6 space-y-4">
+                <StatusNotice
+                    tone="accent"
+                    title="Sent"
+                    icon={<CheckCircle2 className="h-4 w-4 text-pine" aria-hidden="true" />}
+                    action={
+                        <button
+                            type="button"
+                            onClick={() => setStatus("idle")}
+                            className="font-mono text-xs text-accent underline underline-offset-4 cursor-pointer"
+                        >
+                            Send another note
+                        </button>
+                    }
                 >
-                    Send another note
-                </button>
+                    {feedback}
+                </StatusNotice>
             </div>
         );
     }
@@ -217,12 +222,9 @@ export function ContactForm() {
             {SITEKEY && <div ref={turnstileElRef} />}
 
             {status === "error" && (
-                <p
-                    role="alert"
-                    className="rounded-[var(--radius-sm)] border border-[var(--error)]/40 bg-[var(--error)]/10 px-3.5 py-2.5 text-xs text-ink"
-                >
+                <StatusNotice tone="danger" role="alert" aria-live="assertive">
                     {feedback}
-                </p>
+                </StatusNotice>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1">

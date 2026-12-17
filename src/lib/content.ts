@@ -16,9 +16,25 @@ const dateSchema = z.preprocess((val) => {
     return "";
 }, z.string());
 
+const optionalDateSchema = z.preprocess((val) => {
+    if (val === undefined || val === null) {
+        return undefined;
+    }
+    if (val instanceof Date) {
+        return val.toISOString().slice(0, 10);
+    }
+    if (typeof val === "string") {
+        const trimmed = val.trim();
+        return trimmed.length > 0 ? trimmed : undefined;
+    }
+    return undefined;
+}, z.string().optional());
+
 const blogFrontmatterSchema = z.object({
     title: z.string().min(1),
     date: dateSchema.refine((d) => d.length >= 4, "Blog post requires a date"),
+    updated: optionalDateSchema,
+    revisionNote: z.string().optional(),
     description: z.string().default(""),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
@@ -55,6 +71,8 @@ export interface BlogPostMeta {
     slug: string;
     title: string;
     date: string;
+    updated?: string;
+    revisionNote?: string;
     description: string;
     tags: string[];
     draft: boolean;

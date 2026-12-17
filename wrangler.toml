@@ -1,0 +1,13 @@
+name = "sandybridge-io"
+compatibility_date = "2026-11-30"
+pages_build_output_dir = "out"
+
+[vars]
+CONTACT_ALLOWED_ORIGINS = "https://sandybridge-io.pages.dev,https://sandybridge.io,https://www.sandybridge.io"
+TURNSTILE_HOSTNAMES = "sandybridge.io,www.sandybridge.io,sandybridge-io.pages.dev"
+
+[[d1_databases]]
+binding = "CONTACT_DB"
+database_name = "sandybridge-contact"
+database_id = "54ea72c0-c5ec-4bc4-8856-0ec79c468ca5"
+migrations_dir = "migrations"

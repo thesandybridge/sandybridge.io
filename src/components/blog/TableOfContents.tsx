@@ -1,85 +1,148 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { measureArticleScrollProgress } from "@/lib/article-scroll-progress";
 import type { TocHeading } from "@/lib/markdown";
 
-export function TableOfContents({ headings }: { headings: TocHeading[] }) {
-    const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "");
+export interface TableOfContentsProps {
+    headings: TocHeading[];
+    wordCount: number;
+    readingTimeMinutes: number;
+}
+
+function formatRemainingLong(readingTimeMinutes: number, percent: number): string {
+    if (percent >= 98) {
+        return "End of post";
+    }
+    if (percent <= 2) {
+        return `${readingTimeMinutes} min read`;
+    }
+    const remaining = Math.max(1, Math.ceil((readingTimeMinutes * (100 - percent)) / 100));
+    return `~${remaining}m left`;
+}
+
+/**
+ * Bounded sticky desktop Table of Contents rail paired with a live Page Length
+ * progress meter (progress bar, word count, section count, remaining time, and active heading).
+ */
+export function TableOfContents({ headings, wordCount, readingTimeMinutes }: TableOfContentsProps) {
+    const [percent, setPercent] = useState(0);
+    const [activeHeadingId, setActiveHeadingId] = useState<string | null>(headings[0]?.id ?? null);
 
     useEffect(() => {
-        if (headings.length === 0) return;
+        let rafId: number | null = null;
 
-        let rafId = 0;
+        const update = () => {
+            rafId = null;
+            const { percent: nextPercent } = measureArticleScrollProgress();
+            setPercent(nextPercent);
 
-        const updateActive = () => {
-            const elements = headings
-                .map((h) => ({ id: h.id, el: document.getElementById(h.id) }))
-                .filter((item): item is { id: string; el: HTMLElement } => item.el !== null);
-
-            if (elements.length === 0) return;
-
-            // If scrolled near the very bottom, highlight the final section
-            const nearBottom =
-                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
-            if (nearBottom) {
-                setActiveId(elements[elements.length - 1]!.id);
-                return;
-            }
-
-            const threshold = 128;
-            let current = elements[0]!.id;
-            for (const item of elements) {
-                if (item.el.getBoundingClientRect().top <= threshold) {
-                    current = item.id;
+            let currentId: string | null = headings[0]?.id ?? null;
+            for (const heading of headings) {
+                const el = document.getElementById(heading.id);
+                if (!el) {
+                    continue;
+                }
+                if (el.getBoundingClientRect().top <= 140) {
+                    currentId = heading.id;
                 } else {
                     break;
                 }
             }
-            setActiveId(current);
+            setActiveHeadingId(currentId);
         };
 
-        const onScroll = () => {
-            cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(updateActive);
+        const handleScroll = () => {
+            if (rafId === null) {
+                rafId = window.requestAnimationFrame(update);
+            }
         };
 
-        updateActive();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll, { passive: true });
-        window.addEventListener("hashchange", updateActive);
+        update();
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        window.addEventListener("resize", handleScroll, { passive: true });
+        window.addEventListener("hashchange", handleScroll);
         return () => {
-            cancelAnimationFrame(rafId);
-            window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
-            window.removeEventListener("hashchange", updateActive);
+            window.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("resize", handleScroll);
+            window.removeEventListener("hashchange", handleScroll);
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+            }
         };
     }, [headings]);
 
+    const remainingLabel = formatRemainingLong(readingTimeMinutes, percent);
+
     return (
-        <aside className="hidden lg:col-span-4 lg:block" aria-label="Table of contents">
-            <div className="sticky top-24 space-y-3 border-l border-border pl-5">
-                <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-muted">
-                    On this page
-                </p>
-                <ul className="space-y-2 text-xs">
-                    {headings.map((heading) => {
-                        const isActive = heading.id === activeId;
-                        return (
-                            <li key={heading.id} className={heading.level === 3 ? "pl-3" : ""}>
-                                <a
-                                    href={`#${heading.id}`}
-                                    aria-current={isActive ? "location" : undefined}
-                                    className={`block transition-colors ${
-                                        isActive ? "font-medium text-accent" : "text-ink-muted hover:text-ink"
-                                    }`}
-                                >
-                                    {heading.text}
-                                </a>
-                            </li>
-                        );
-                    })}
-                </ul>
-            </div>
+        <aside className="hidden lg:col-span-4 lg:block" aria-label="Table of contents and reading progress">
+            <nav
+                aria-label="Table of contents"
+                className="sticky top-24 max-h-[calc(100vh-7.5rem)] overflow-y-auto rounded-[var(--radius-md)] border border-border bg-surface p-5"
+            >
+                <div
+                    className="mb-5 border-b border-border pb-4"
+                    data-testid="article-length-meter"
+                    data-no-print="true"
+                >
+                    <div className="flex items-baseline justify-between gap-2">
+                        <span className="section-kicker">Page Length</span>
+                        <span className="font-mono text-[0.7rem] tabular-nums text-ink-secondary">
+                            {String(percent).padStart(2, "0")}% · {remainingLabel}
+                        </span>
+                    </div>
+
+                    <div
+                        role="progressbar"
+                        aria-label="Article scroll progress"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={percent}
+                        className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle"
+                    >
+                        <div
+                            style={{ transform: `scaleX(${percent / 100})` }}
+                            className="h-full w-full origin-left rounded-full bg-gradient-to-r from-accent-fill via-accent to-copper transition-transform duration-100 ease-out"
+                        />
+                    </div>
+
+                    <div className="mt-2 flex items-center justify-between font-mono text-[0.68rem] tabular-nums text-ink-muted">
+                        <span>{wordCount.toLocaleString("en-US")} words</span>
+                        <span>{headings.length} sections</span>
+                    </div>
+                </div>
+
+                {headings.length > 0 ? (
+                    <>
+                        <h2 className="section-kicker mb-3">Contents</h2>
+                        <ol className="space-y-1.5 text-xs">
+                            {headings.map((h) => {
+                                const isActive = activeHeadingId === h.id;
+                                return (
+                                    <li
+                                        key={h.id}
+                                        className={[
+                                            "border-l-2 pl-2.5 transition-colors",
+                                            h.level === 3 ? "ml-2.5" : "",
+                                            isActive
+                                                ? "border-accent font-medium text-ink"
+                                                : "border-transparent text-ink-secondary",
+                                        ].join(" ")}
+                                    >
+                                        <a
+                                            href={`#${h.id}`}
+                                            aria-current={isActive ? "location" : undefined}
+                                            className="block py-0.5 hover:text-accent hover:underline"
+                                        >
+                                            {h.text}
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ol>
+                    </>
+                ) : null}
+            </nav>
         </aside>
     );
 }
